@@ -1,0 +1,10 @@
+[
+  {
+    "id": "sample",
+    "title": "كتاب نموذجي تجريبي",
+    "author": "مؤلف تجريبي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "هذا كتاب تجريبي لاختبار عرض المكتبة والقراءة والتظليل والبحث."
+  }
+]
