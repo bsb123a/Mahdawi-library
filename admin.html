@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>لوحة الإدارة | مكتبة المهدوي الرقمية</title>
+  <link rel="stylesheet" href="./assets/css/base.css" />
+  <style>
+    .admin-box {
+      max-width: 780px;
+      margin: 24px auto 60px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .field {
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .field textarea {
+      min-height: 150px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-block;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 22px 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div id="admin-lock" class="admin-box">
+      <h2>دخول لوحة الإدارة</h2>
+      <p style="margin: 8px 0 14px; color: var(--muted);">أدخل رمز الإدارة للوصول إلى أدوات إنشاء الكتب والنسخ الاحتياطي.</p>
+      <form id="unlock-form">
+        <div class="field">
+          <label for="pin-input">الرمز السري</label>
+          <input id="pin-input" type="password" required />
+        </div>
+        <button type="submit" class="btn-primary">دخول</button>
+        <p id="pin-error" style="color: #dc2626; margin-top: 8px; font-weight: 700;"></p>
+      </form>
+    </div>
+
+    <div id="admin-panel" class="admin-box" style="display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h1>إدارة الكتب والمحتوى</h1>
+        <a href="index.html" style="color: var(--primary); font-weight: 700;">← العودة للمكتبة</a>
+      </div>
+
+      <div class="field">
+        <label for="book-id">معرف الكتاب بالإنجليزية (بدون مسافات، مثل: fiqh-1)</label>
+        <input id="book-id" type="text" placeholder="مثال: book-2" />
+      </div>
+
+      <div class="field">
+        <label for="book-title-input">عنوان الكتاب</label>
+        <input id="book-title-input" type="text" placeholder="اكتب عنوان الكتاب" />
+      </div>
+
+      <div class="field">
+        <label for="book-author-input">المؤلف</label>
+        <input id="book-author-input" type="text" placeholder="اسم المؤلف" />
+      </div>
+
+      <div class="field">
+        <label for="book-category-input">معرف القسم (مطابق لـ categories.json)</label>
+        <input id="book-category-input" type="text" value="literature" />
+      </div>
+
+      <div class="field">
+        <label for="book-summary-input">نبذة مختصرة عن الكتاب</label>
+        <input id="book-summary-input" type="text" placeholder="وصف قصير يظهر في البطاقة" />
+      </div>
+
+      <div class="field">
+        <label for="epub-file-input">استيراد ملف EPUB (اختياري)</label>
+        <input id="epub-file-input" type="file" accept=".epub" />
+      </div>
+
+      <div class="field">
+        <label for="raw-text-input">نص الكتاب (يمكنك لصق النص هنا؛ ابدأ سطراً بـ "الفصل..." لتقسيم الفصول تلقائياً)</label>
+        <textarea id="raw-text-input" placeholder="الفصل الأول: المقدمة&#10;الفقرة الأولى هنا..."></textarea>
+      </div>
+
+      <button id="generate-book-btn" type="button" class="btn-primary">توليد وتحميل ملف JSON للكتاب</button>
+
+      <div class="field" style="margin-top: 16px;">
+        <label for="index-entry-output">انسخ هذا الجزء وأضفه داخل data/books.json</label>
+        <textarea id="index-entry-output" readonly style="min-height: 110px;"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="book-json-output">معاينة محتوى ملف الكتاب (يُحمّل تلقائياً باسم id.json لرفعه في data/books/)</label>
+        <textarea id="book-json-output" readonly style="min-height: 120px;"></textarea>
+      </div>
+
+      <hr />
+
+      <h2>نسخ احتياطي للتظليل والإعدادات</h2>
+      <p style="margin: 8px 0 12px; color: var(--muted);">احفظ نسخة من تظليلاتك ومكان القراءة لتستعيدها في أي وقت أو متصفح.</p>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+        <button id="export-highlights-btn" type="button" class="btn-primary">تصدير نسخة التظليل</button>
+        <label class="btn-secondary">
+          استعادة نسخة التظليل
+          <input id="import-highlights-input" type="file" accept=".json" style="display: none;" />
+        </label>
+      </div>
+      <p id="backup-status" style="margin-top: 10px; font-weight: 700; color: var(--primary);"></p>
+    </div>
+  </main>
+
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/epub-import.js"></script>
+  <script src="./assets/js/admin.js"></script>
+</body>
+</html>
