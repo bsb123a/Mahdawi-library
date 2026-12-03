@@ -1,0 +1,7 @@
+[
+  { "id": "all", "name": "الكل" },
+  { "id": "literature", "name": "أدب وروايات" },
+  { "id": "science", "name": "علوم وتقنية" },
+  { "id": "history", "name": "تاريخ وفكر" },
+  { "id": "self-dev", "name": "تطوير الذات" }
+]
