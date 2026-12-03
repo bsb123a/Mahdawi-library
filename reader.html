@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>القارئ | مكتبة المهدوي الرقمية</title>
+  <link rel="stylesheet" href="./assets/css/base.css" />
+  <link rel="stylesheet" href="./assets/css/reader.css" />
+</head>
+<body class="theme-light">
+  <header class="reader-topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="back-link">→ المكتبة</a>
+      <div class="reader-controls">
+        <button id="font-dec" class="ctrl-btn" title="تصغير الخط">A-</button>
+        <button id="font-inc" class="ctrl-btn" title="تكبير الخط">A+</button>
+        <button data-theme="light" class="ctrl-btn" title="نهاري">☀️</button>
+        <button data-theme="sepia" class="ctrl-btn" title="ورقي">📜</button>
+        <button data-theme="dark" class="ctrl-btn" title="ليلي">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="reader-wrapper">
+    <div class="book-header">
+      <h1 id="book-title" class="reader-book-title">جاري التحميل...</h1>
+      <p id="book-author" class="reader-book-author"></p>
+    </div>
+
+    <div class="chapter-nav">
+      <select id="chapter-select" class="chapter-select" aria-label="اختر الفصل"></select>
+    </div>
+
+    <article>
+      <h2 id="chapter-title" class="chapter-title"></h2>
+      <div id="reader-content" class="reader-content"></div>
+    </article>
+
+    <div class="chapter-footer">
+      <button id="prev-chapter" class="nav-chapter-btn">→ الفصل السابق</button>
+      <button id="next-chapter" class="nav-chapter-btn">الفصل التالي ←</button>
+    </div>
+  </main>
+
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/highlight.js"></script>
+  <script src="./assets/js/reader.js"></script>
+</body>
+</html>
