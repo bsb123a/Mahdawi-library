@@ -3,24 +3,277 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="مكتبة المهدوي الرقمية لقراءة الكتب وتصفحها والبحث فيها بسهولة." />
+  <meta name="description" content="مكتبة المهدوي الرقمية — مكتبة تراثية إسلامية سريعة للقراءة والبحث وحفظ الفوائد." />
   <title>مكتبة المهدوي الرقمية</title>
   <link rel="stylesheet" href="./assets/css/base.css" />
   <link rel="stylesheet" href="./assets/css/components.css" />
+  <style>
+    :root {
+      --mahdawi-emerald: #0f3d2e;
+      --mahdawi-emerald-dark: #09261c;
+      --mahdawi-gold: #c59b27;
+      --mahdawi-gold-soft: rgba(197, 155, 39, 0.16);
+      --mahdawi-parchment: #faf7f0;
+      --mahdawi-card: #ffffff;
+      --mahdawi-ink: #17221d;
+      --mahdawi-muted: #55655e;
+      --mahdawi-border: rgba(15, 61, 46, 0.14);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top center, rgba(197, 155, 39, 0.08), transparent 45%),
+        var(--mahdawi-parchment);
+      color: var(--mahdawi-ink);
+      font-family: inherit;
+    }
+
+    .site-header {
+      background: linear-gradient(160deg, var(--mahdawi-emerald-dark) 0%, var(--mahdawi-emerald) 100%);
+      color: #ffffff;
+      padding: 28px 0 32px;
+      border-bottom: 3px solid var(--mahdawi-gold);
+      box-shadow: 0 8px 24px rgba(9, 38, 28, 0.14);
+    }
+
+    .header-ornament {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(197, 155, 39, 0.45);
+      color: #f6df96;
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+      letter-spacing: 0.2px;
+    }
+
+    .site-title {
+      margin: 0 0 6px;
+      font-size: clamp(1.55rem, 4vw, 2.2rem);
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .site-subtitle {
+      margin: 0 0 18px;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.98rem;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 44px 13px 42px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: #ffffff;
+      color: var(--mahdawi-ink);
+      font-size: 0.98rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--mahdawi-gold);
+      box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.28);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      left: 10px;
+      background: transparent;
+      border: none;
+      color: var(--mahdawi-muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .clear-search-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 20px 0 16px;
+      padding: 12px 14px;
+      background: var(--mahdawi-card);
+      border: 1px solid var(--mahdawi-border);
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(15, 61, 46, 0.04);
+    }
+
+    .toolbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .books-count {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--mahdawi-emerald);
+      background: var(--mahdawi-gold-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(197, 155, 39, 0.35);
+    }
+
+    .highlights-open-btn {
+      background: var(--mahdawi-emerald);
+      color: #ffffff;
+      border: 1px solid var(--mahdawi-gold);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .highlights-open-btn:hover {
+      background: var(--mahdawi-emerald-dark);
+      transform: translateY(-1px);
+    }
+
+    .books-grid {
+      content-visibility: auto;
+      contain-intrinsic-size: 600px;
+      padding-bottom: 36px;
+    }
+
+    .highlights-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 22, 17, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .highlights-modal.open {
+      display: flex;
+    }
+
+    .highlights-panel {
+      width: 100%;
+      max-width: 560px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: #ffffff;
+      color: var(--mahdawi-ink);
+      border-radius: 16px;
+      border: 2px solid var(--mahdawi-gold);
+      padding: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .highlights-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--mahdawi-border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .highlights-header h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--mahdawi-emerald);
+    }
+
+    .close-modal-btn {
+      background: transparent;
+      border: 1px solid var(--mahdawi-border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .highlight-item {
+      border: 1px solid var(--mahdawi-border);
+      border-right: 4px solid var(--mahdawi-gold);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: #fcfaf4;
+    }
+
+    .highlight-quote {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .highlight-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--mahdawi-muted);
+    }
+
+    .highlight-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mini-action-btn {
+      border: 1px solid var(--mahdawi-border);
+      background: #ffffff;
+      color: var(--mahdawi-ink);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .mini-action-btn.danger {
+      color: #b91c1c;
+      border-color: rgba(185, 28, 28, 0.25);
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
     <div class="container">
-      <h1 id="library-title" class="site-title">مكتبة المهدوي الرقمية</h1>
-      <p id="library-subtitle" class="site-subtitle">قراءة، بحث، وتنظيم المعرفة</p>
+      <div class="header-ornament">✦ خزانة الكتب والحديث والتراث ✦</div>
+      <h1 id="library-title" class="site-title" title="انقر 5 مرات للدخول إلى لوحة الإدارة">مكتبة المهدوي الرقمية</h1>
+      <p id="library-subtitle" class="site-subtitle">قراءة مريحة، بحث سريع، وحفظ للفوائد والتظليلات</p>
       <div class="search-box">
         <input
           id="search-input"
           type="search"
           class="search-input"
-          placeholder="ابحث عن كتاب، مؤلف، أو موضوع..."
+          placeholder="ابحث عن كتاب، جزء، مؤلف، أو موضوع..."
           autocomplete="off"
         />
+        <button id="clear-search-btn" class="clear-search-btn" type="button" title="مسح البحث" aria-label="مسح البحث">✕</button>
       </div>
     </div>
   </header>
@@ -28,32 +281,160 @@
   <main class="container">
     <section class="toolbar">
       <div id="categories-bar" class="categories-bar" aria-label="أقسام المكتبة"></div>
-      <div id="books-count" class="books-count"></div>
+      <div class="toolbar-meta">
+        <div id="books-count" class="books-count"></div>
+        <button id="open-highlights-btn" class="highlights-open-btn" type="button">✦ التظليلات المحفوظة</button>
+      </div>
     </section>
 
     <section id="books-grid" class="books-grid" aria-live="polite"></section>
   </main>
 
+  <div id="highlights-modal" class="highlights-modal" role="dialog" aria-modal="true" aria-labelledby="highlights-modal-title">
+    <div class="highlights-panel">
+      <div class="highlights-header">
+        <h2 id="highlights-modal-title">التظليلات والفوائد المحفوظة</h2>
+        <button id="close-highlights-btn" class="close-modal-btn" type="button">إغلاق</button>
+      </div>
+      <div id="highlights-list"></div>
+    </div>
+  </div>
+
   <script src="./assets/js/config.js"></script>
   <script src="./assets/js/arabic.js"></script>
   <script src="./assets/js/search.js"></script>
-<script src="./assets/js/library.js"></script>
+  <script src="./assets/js/library.js"></script>
 
-<script>
-  let taps = 0, timer;
-  document.querySelector('h1')?.addEventListener('click', () => {
-    taps++;
-    clearTimeout(timer);
-    if (taps >= 5) {
-      taps = 0;
-      window.location.href = 'admin.html';
-    }
-    timer = setTimeout(() => { taps = 0; }, 1500);
-  });
-</script>
+  <script>
+    (function () {
+      let taps = 0;
+      let timer;
+      const titleEl = document.querySelector("h1");
+      if (titleEl) {
+        titleEl.addEventListener("click", () => {
+          taps++;
+          clearTimeout(timer);
+          if (taps >= 5) {
+            taps = 0;
+            window.location.href = "admin.html";
+          }
+          timer = setTimeout(() => {
+            taps = 0;
+          }, 1500);
+        });
+      }
 
+      const searchInput = document.getElementById("search-input");
+      const clearSearchBtn = document.getElementById("clear-search-btn");
+      if (searchInput && clearSearchBtn) {
+        const syncClearBtn = () => {
+          clearSearchBtn.classList.toggle("visible", searchInput.value.trim().length > 0);
+        };
+        searchInput.addEventListener("input", syncClearBtn);
+        clearSearchBtn.addEventListener("click", () => {
+          searchInput.value = "";
+          searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+          searchInput.dispatchEvent(new Event("change", { bubbles: true }));
+          syncClearBtn();
+          searchInput.focus();
+        });
+      }
 
+      const modal = document.getElementById("highlights-modal");
+      const openBtn = document.getElementById("open-highlights-btn");
+      const closeBtn = document.getElementById("close-highlights-btn");
+      const listEl = document.getElementById("highlights-list");
+
+      function readSavedHighlights() {
+        try {
+          const raw = localStorage.getItem("mahdawi_epub_highlights_v1");
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function writeSavedHighlights(items) {
+        try {
+          localStorage.setItem("mahdawi_epub_highlights_v1", JSON.stringify(items));
+        } catch (e) {}
+      }
+
+      function renderHighlightsModal() {
+        if (!listEl) return;
+        const items = readSavedHighlights();
+        if (items.length === 0) {
+          listEl.innerHTML = "<p style='color:#55655e;margin:8px 0;'>لا توجد تظليلات محفوظة بعد. يمكنك تظليل أي نص أثناء القراءة داخل الكتاب وحفظه هنا.</p>";
+          return;
+        }
+
+        listEl.innerHTML = "";
+        items.forEach((item, idx) => {
+          const card = document.createElement("div");
+          card.className = "highlight-item";
+
+          const quote = document.createElement("p");
+          quote.className = "highlight-quote";
+          quote.textContent = item.text || "";
+
+          const meta = document.createElement("div");
+          meta.className = "highlight-meta";
+
+          const info = document.createElement("span");
+          info.textContent = (item.bookTitle || "كتاب") + (item.chapterLabel ? " — " + item.chapterLabel : "");
+
+          const actions = document.createElement("div");
+          actions.className = "highlight-actions";
+
+          if (item.bookId) {
+            const openBookBtn = document.createElement("button");
+            openBookBtn.type = "button";
+            openBookBtn.className = "mini-action-btn";
+            openBookBtn.textContent = "فتح الكتاب";
+            openBookBtn.addEventListener("click", () => {
+              const chParam = typeof item.chapterIndex === "number" ? "&ch=" + item.chapterIndex : "";
+              window.location.href = "reader.html?id=" + encodeURIComponent(item.bookId) + chParam;
+            });
+            actions.appendChild(openBookBtn);
+          }
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "mini-action-btn danger";
+          delBtn.textContent = "حذف";
+          delBtn.addEventListener("click", () => {
+            const updated = readSavedHighlights().filter((_, i) => i !== idx);
+            writeSavedHighlights(updated);
+            renderHighlightsModal();
+          });
+          actions.appendChild(delBtn);
+
+          meta.appendChild(info);
+          meta.appendChild(actions);
+          card.appendChild(quote);
+          card.appendChild(meta);
+          listEl.appendChild(card);
+        });
+      }
+
+      if (openBtn && modal) {
+        openBtn.addEventListener("click", () => {
+          renderHighlightsModal();
+          modal.classList.add("open");
+        });
+      }
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener("click", () => modal.classList.remove("open"));
+      }
+
+      if (modal) {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) modal.classList.remove("open");
+        });
+      }
+    })();
+  </script>
 </body>
-  
-  
 </html>
