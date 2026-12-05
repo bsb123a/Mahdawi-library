@@ -2,9 +2,13 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#0f3d2e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="description" content="مكتبة المهدوي الرقمية — مكتبة تراثية إسلامية سريعة للقراءة والبحث وحفظ الفوائد." />
   <title>مكتبة المهدوي الرقمية</title>
+  <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./assets/css/base.css" />
   <link rel="stylesheet" href="./assets/css/components.css" />
   <style>
@@ -17,7 +21,19 @@
       --mahdawi-card: #ffffff;
       --mahdawi-ink: #17221d;
       --mahdawi-muted: #55655e;
-      --mahdawi-border: rgba(15, 61, 46, 0.14);
+      --mahdawi-border: rgba(15, 61, 46, 0.15);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
     }
 
     body {
@@ -25,34 +41,66 @@
         radial-gradient(circle at top center, rgba(197, 155, 39, 0.08), transparent 45%),
         var(--mahdawi-parchment);
       color: var(--mahdawi-ink);
-      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding-left: 14px;
+      padding-right: 14px;
     }
 
     .site-header {
       background: linear-gradient(160deg, var(--mahdawi-emerald-dark) 0%, var(--mahdawi-emerald) 100%);
       color: #ffffff;
-      padding: 28px 0 32px;
+      padding: 22px 0 26px;
       border-bottom: 3px solid var(--mahdawi-gold);
       box-shadow: 0 8px 24px rgba(9, 38, 28, 0.14);
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .header-ornament {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 5px 14px;
+      gap: 6px;
+      padding: 5px 12px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(197, 155, 39, 0.45);
       color: #f6df96;
+      font-size: 0.78rem;
+    }
+
+    .install-app-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--mahdawi-gold);
+      color: #0b241b;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 13px;
       font-size: 0.82rem;
-      margin-bottom: 10px;
-      letter-spacing: 0.2px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .install-app-btn.visible {
+      display: inline-flex;
     }
 
     .site-title {
       margin: 0 0 6px;
-      font-size: clamp(1.55rem, 4vw, 2.2rem);
+      font-size: clamp(1.4rem, 5vw, 2.15rem);
       font-weight: 800;
       color: #ffffff;
       cursor: pointer;
@@ -60,33 +108,27 @@
     }
 
     .site-subtitle {
-      margin: 0 0 18px;
-      color: rgba(255, 255, 255, 0.85);
-      font-size: 0.98rem;
+      margin: 0 0 16px;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 0.92rem;
     }
 
     .search-box {
       position: relative;
       display: flex;
       align-items: center;
+      width: 100%;
     }
 
     .search-input {
       width: 100%;
-      padding: 13px 44px 13px 42px;
-      border-radius: 14px;
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      padding: 12px 16px 12px 38px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
       background: #ffffff;
       color: var(--mahdawi-ink);
-      font-size: 0.98rem;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      font-size: 0.95rem;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .search-input:focus {
-      border-color: var(--mahdawi-gold);
-      box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.28);
     }
 
     .clear-search-btn {
@@ -95,46 +137,50 @@
       background: transparent;
       border: none;
       color: var(--mahdawi-muted);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       cursor: pointer;
       padding: 4px 8px;
-      border-radius: 8px;
       display: none;
     }
 
     .clear-search-btn.visible {
       display: inline-flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .toolbar {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 20px 0 16px;
-      padding: 12px 14px;
+      flex-direction: column;
+      gap: 10px;
+      margin: 16px 0;
+      padding: 12px;
       background: var(--mahdawi-card);
       border: 1px solid var(--mahdawi-border);
       border-radius: 14px;
-      box-shadow: 0 2px 10px rgba(15, 61, 46, 0.04);
+    }
+
+    .categories-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
     }
 
     .toolbar-meta {
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 8px;
       flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid rgba(15, 61, 46, 0.08);
     }
 
     .books-count {
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--mahdawi-emerald);
       background: var(--mahdawi-gold-soft);
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       border: 1px solid rgba(197, 155, 39, 0.35);
     }
@@ -144,32 +190,49 @@
       color: #ffffff;
       border: 1px solid var(--mahdawi-gold);
       border-radius: 10px;
-      padding: 7px 13px;
-      font-size: 0.88rem;
+      padding: 6px 12px;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
-    }
-
-    .highlights-open-btn:hover {
-      background: var(--mahdawi-emerald-dark);
-      transform: translateY(-1px);
     }
 
     .books-grid {
-      content-visibility: auto;
-      contain-intrinsic-size: 600px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      width: 100%;
       padding-bottom: 36px;
+    }
+
+    @media (min-width: 640px) {
+      .books-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .toolbar-meta {
+        border-top: none;
+        padding-top: 0;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .books-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
 
     .highlights-modal {
       position: fixed;
       inset: 0;
-      background: rgba(9, 22, 17, 0.6);
+      background: rgba(9, 22, 17, 0.62);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
       z-index: 999;
     }
 
@@ -186,8 +249,7 @@
       color: var(--mahdawi-ink);
       border-radius: 16px;
       border: 2px solid var(--mahdawi-gold);
-      padding: 18px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+      padding: 16px;
     }
 
     .highlights-header {
@@ -196,12 +258,12 @@
       justify-content: space-between;
       border-bottom: 1px solid var(--mahdawi-border);
       padding-bottom: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .highlights-header h2 {
       margin: 0;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: var(--mahdawi-emerald);
     }
 
@@ -225,8 +287,8 @@
 
     .highlight-quote {
       margin: 0 0 8px;
-      font-size: 0.95rem;
-      line-height: 1.7;
+      font-size: 0.92rem;
+      line-height: 1.65;
     }
 
     .highlight-meta {
@@ -234,13 +296,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.82rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
       color: var(--mahdawi-muted);
     }
 
     .highlight-actions {
       display: flex;
-      gap: 8px;
+      gap: 6px;
     }
 
     .mini-action-btn {
@@ -249,7 +312,7 @@
       color: var(--mahdawi-ink);
       border-radius: 6px;
       padding: 3px 9px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       cursor: pointer;
     }
 
@@ -262,7 +325,10 @@
 <body>
   <header class="site-header">
     <div class="container">
-      <div class="header-ornament">✦ خزانة الكتب والحديث والتراث ✦</div>
+      <div class="header-top-row">
+        <div class="header-ornament">✦ خزانة الكتب والحديث والتراث ✦</div>
+        <button id="install-app-btn" class="install-app-btn" type="button">⬇ تثبيت التطبيق</button>
+      </div>
       <h1 id="library-title" class="site-title" title="انقر 5 مرات للدخول إلى لوحة الإدارة">مكتبة المهدوي الرقمية</h1>
       <p id="library-subtitle" class="site-subtitle">قراءة مريحة، بحث سريع، وحفظ للفوائد والتظليلات</p>
       <div class="search-box">
@@ -270,7 +336,7 @@
           id="search-input"
           type="search"
           class="search-input"
-          placeholder="ابحث عن كتاب، جزء، مؤلف، أو موضوع..."
+          placeholder="ابحث عن عنوان الكتاب أو الجزء..."
           autocomplete="off"
         />
         <button id="clear-search-btn" class="clear-search-btn" type="button" title="مسح البحث" aria-label="مسح البحث">✕</button>
@@ -307,6 +373,30 @@
 
   <script>
     (function () {
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+
+      let deferredPrompt = null;
+      const installBtn = document.getElementById("install-app-btn");
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installBtn) installBtn.classList.add("visible");
+      });
+
+      if (installBtn) {
+        installBtn.addEventListener("click", async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          installBtn.classList.remove("visible");
+        });
+      }
+
       let taps = 0;
       let timer;
       const titleEl = document.querySelector("h1");
@@ -365,7 +455,7 @@
         if (!listEl) return;
         const items = readSavedHighlights();
         if (items.length === 0) {
-          listEl.innerHTML = "<p style='color:#55655e;margin:8px 0;'>لا توجد تظليلات محفوظة بعد. يمكنك تظليل أي نص أثناء القراءة داخل الكتاب وحفظه هنا.</p>";
+          listEl.innerHTML = "<p style='color:#55655e;margin:8px 0;'>لا توجد تظليلات محفوظة بعد.</p>";
           return;
         }
 
@@ -382,7 +472,7 @@
           meta.className = "highlight-meta";
 
           const info = document.createElement("span");
-          info.textContent = (item.bookTitle || "كتاب") + (item.chapterLabel ? " — " + item.chapterLabel : "");
+          info.textContent = (item.bookTitle || "كتاب") + (typeof item.pageNum === "number" ? ` — صفحة ${item.pageNum}` : "");
 
           const actions = document.createElement("div");
           actions.className = "highlight-actions";
@@ -391,10 +481,10 @@
             const openBookBtn = document.createElement("button");
             openBookBtn.type = "button";
             openBookBtn.className = "mini-action-btn";
-            openBookBtn.textContent = "فتح الكتاب";
+            openBookBtn.textContent = "فتح الصفحة";
             openBookBtn.addEventListener("click", () => {
-              const chParam = typeof item.chapterIndex === "number" ? "&ch=" + item.chapterIndex : "";
-              window.location.href = "reader.html?id=" + encodeURIComponent(item.bookId) + chParam;
+              const pParam = typeof item.pageIndex === "number" ? "&p=" + item.pageIndex : "";
+              window.location.href = "reader.html?id=" + encodeURIComponent(item.bookId) + pParam;
             });
             actions.appendChild(openBookBtn);
           }
