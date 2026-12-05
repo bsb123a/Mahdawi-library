@@ -1,11 +1,110 @@
 [
   {
-    "id": "oyoon1",
+    "id": "kafi-1",
+    "title": "الأصول من الكافي - ج1",
+    "author": "الشيخ الكليني",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "الأصول من الكافي - الجزء الأول للشيخ الكليني",
+    "epub": "./books/الأصول من الكافي-ج1 (1).epub"
+  },
+  {
+    "id": "kafi-2",
+    "title": "الأصول من الكافي - ج2",
+    "author": "الشيخ الكليني",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "الأصول من الكافي - الجزء الثاني للشيخ الكليني",
+    "epub": "./books/الأصول من الكافي-ج2.epub"
+  },
+  {
+    "id": "kafi-3",
+    "title": "الفروع من الكافي - ج3",
+    "author": "الشيخ الكليني",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "الفروع من الكافي - الجزء الثالث للشيخ الكليني",
+    "epub": "./books/الفروع من الكافي-ج3.epub"
+  },
+  {
+    "id": "kafi-4",
+    "title": "الفروع من الكافي - ج4",
+    "author": "الشيخ الكليني",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "الفروع من الكافي - الجزء الرابع للشيخ الكليني",
+    "epub": "./books/الفروع من الكافي-ج4.epub"
+  },
+  {
+    "id": "kafi-5",
+    "title": "الفروع من الكافي - ج5",
+    "author": "الشيخ الكليني",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "الفروع من الكافي - الجزء الخامس للشيخ الكليني",
+    "epub": "./books/الفروع من الكافي-ج5.epub"
+  },
+  {
+    "id": "kafi-6",
+    "title": "الفروع من الكافي - ج6",
+    "author": "الشيخ الكليني",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "الفروع من الكافي - الجزء السادس للشيخ الكليني",
+    "epub": "./books/الفروع من الكافي-ج6.epub"
+  },
+  {
+    "id": "kafi-7",
+    "title": "الفروع من الكافي - ج7",
+    "author": "الشيخ الكليني",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "الفروع من الكافي - الجزء السابع للشيخ الكليني",
+    "epub": "./books/الفروع من الكافي-ج7.epub"
+  },
+  {
+    "id": "kafi-8",
+    "title": "الروضة من الكافي - ج8",
+    "author": "الشيخ الكليني",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "الروضة من الكافي - الجزء الثامن للشيخ الكليني",
+    "epub": "./books/الروضة من الكافي-ج8.epub"
+  },
+  {
+    "id": "oyoon-1",
     "title": "عيون أخبار الرضا - ج1",
     "author": "الشيخ الصدوق",
     "category": "literature",
     "cover": "./assets/img/covers/default.webp",
-    "summary": "كتاب عيون أخبار الرضا للشيخ الصدوق",
+    "summary": "عيون أخبار الرضا (ع) - الجزء الأول للشيخ الصدوق",
     "epub": "./books/عيون أخبار الرضا(ع)_-ج1.epub"
+  },
+  {
+    "id": "oyoon-2",
+    "title": "عيون أخبار الرضا - ج2",
+    "author": "الشيخ الصدوق",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "عيون أخبار الرضا (ع) - الجزء الثاني للشيخ الصدوق",
+    "epub": "./books/عيون أخبار الرضا(ع)_-ج2.epub"
+  },
+  {
+    "id": "ghaiba-tusi",
+    "title": "الغيبة - الشيخ الطوسي",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "كتاب الغيبة للشيخ الطوسي",
+    "epub": "./books/الغيبة الشيخ الطوسي .epub"
+  },
+  {
+    "id": "ghaiba-nomani",
+    "title": "الغيبة - الشيخ النعماني",
+    "author": "الشيخ النعماني",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "كتاب الغيبة للشيخ النعماني",
+    "epub": "./books/الغيبة الشيخ النعماني .epub"
   }
 ]
