@@ -69,6 +69,13 @@
       border-color: rgba(255, 255, 255, 0.14);
     }
 
+    .page-nav-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
     .page-badge {
       font-size: 0.88rem;
       font-weight: 800;
@@ -76,6 +83,49 @@
       border-radius: 999px;
       background: var(--r-gold-soft);
       border: 1px solid rgba(212, 175, 55, 0.5);
+    }
+
+    .jump-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      border: 1px solid rgba(14, 63, 47, 0.22);
+      border-radius: 10px;
+      padding: 2px 4px 2px 8px;
+    }
+
+    body.theme-dark .jump-box {
+      background: #182922;
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+
+    .jump-input {
+      width: 78px;
+      border: none;
+      background: transparent;
+      color: #15211c;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 4px;
+      outline: none;
+    }
+
+    body.theme-dark .jump-input {
+      color: #f1f5f3;
+    }
+
+    .jump-go-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--r-gold);
+      background: var(--r-emerald);
+      color: #ffffff;
+      cursor: pointer;
     }
 
     .strip-btns {
@@ -287,7 +337,21 @@
     </div>
 
     <div class="control-strip">
-      <div id="page-indicator" class="page-badge">صفحة 1 من 1</div>
+      <div class="page-nav-cluster">
+        <div id="page-indicator" class="page-badge">صفحة 1 من 1</div>
+        <div class="jump-box">
+          <input
+            id="jump-page-input"
+            class="jump-input"
+            type="number"
+            min="1"
+            placeholder="إلى ص..."
+            aria-label="الانتقال إلى رقم صفحة"
+          />
+          <button id="jump-page-btn" class="jump-go-btn" type="button">انتقال</button>
+        </div>
+      </div>
+
       <div class="strip-btns">
         <button id="toggle-search-btn" class="r-btn primary" type="button">بحث في الكتاب</button>
         <button id="clear-search-mark" class="r-btn" type="button" style="display:none;">إزالة التلوين</button>
@@ -347,6 +411,8 @@
       const titleEl = document.getElementById("book-title");
       const authorEl = document.getElementById("book-author");
       const pageBadgeEl = document.getElementById("page-indicator");
+      const jumpPageInput = document.getElementById("jump-page-input");
+      const jumpPageBtn = document.getElementById("jump-page-btn");
       const chapterSelect = document.getElementById("chapter-select");
       const chapterTitleEl = document.getElementById("chapter-title");
       const readerContentEl = document.getElementById("reader-content");
@@ -594,6 +660,7 @@
         currentPage = pIdx;
         const total = pages.length;
         pageBadgeEl.textContent = `صفحة ${pIdx + 1} من ${total}`;
+        if (jumpPageInput) jumpPageInput.max = String(total);
         chapterSelect.value = String(pIdx);
         prevBtn.disabled = pIdx <= 0;
         nextBtn.disabled = pIdx >= total - 1;
@@ -624,6 +691,17 @@
 
         clearMarkBtn.style.display = activeWord ? "inline-block" : "none";
         window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function jumpToPageNumber() {
+        if (!jumpPageInput || !pages.length) return;
+        const pageNum = parseInt(jumpPageInput.value, 10);
+        if (Number.isNaN(pageNum) || pageNum < 1 || pageNum > pages.length) {
+          alert(`أدخل رقم صفحة بين 1 و ${pages.length}`);
+          return;
+        }
+        renderPage(pageNum - 1);
+        jumpPageInput.value = "";
       }
 
       function searchInsideBook(queryStr) {
@@ -728,6 +806,18 @@
         }
 
         return out;
+      }
+
+      if (jumpPageBtn) {
+        jumpPageBtn.addEventListener("click", jumpToPageNumber);
+      }
+      if (jumpPageInput) {
+        jumpPageInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            jumpToPageNumber();
+          }
+        });
       }
 
       toggleSearchBtn.addEventListener("click", () => {
