@@ -37,6 +37,23 @@
   <script src="./assets/js/config.js"></script>
   <script src="./assets/js/arabic.js"></script>
   <script src="./assets/js/search.js"></script>
-  <script src="./assets/js/library.js"></script>
+<script src="./assets/js/library.js"></script>
+
+<script>
+  let taps = 0, timer;
+  document.querySelector('h1')?.addEventListener('click', () => {
+    taps++;
+    clearTimeout(timer);
+    if (taps >= 5) {
+      taps = 0;
+      window.location.href = 'admin.html';
+    }
+    timer = setTimeout(() => { taps = 0; }, 1500);
+  });
+</script>
+
+
 </body>
+  
+  
 </html>
