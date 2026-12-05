@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b3628" />
+  <meta name="theme-color" content="#092b20" />
   <title>القارئ | مكتبة المهدوي الرقمية</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,7 +14,7 @@
   <style>
     :root {
       --r-emerald: #0e3f2f;
-      --r-emerald-dark: #07261c;
+      --r-emerald-dark: #062118;
       --r-gold: #d4af37;
       --r-gold-soft: rgba(212, 175, 55, 0.16);
       --r-border: rgba(14, 63, 47, 0.15);
@@ -40,14 +40,14 @@
 
     .reader-wrapper {
       width: 100%;
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
       padding: 16px;
     }
 
     .reader-book-title {
       font-family: "Amiri", "Cairo", serif;
-      font-size: clamp(1.45rem, 4.5vw, 2rem);
+      font-size: clamp(1.45rem, 4.5vw, 2.05rem);
       margin: 0 0 4px;
     }
 
@@ -225,8 +225,8 @@
       transition: background 0.15s ease;
     }
 
-    .clean-para.hl-mark {
-      background: rgba(250, 204, 21, 0.36);
+    .clean-para.hl-full-block {
+      background: rgba(250, 204, 21, 0.34);
       border-right: 3px solid #d97706;
     }
 
@@ -236,6 +236,14 @@
 
     .clean-para.pickable:hover {
       background: rgba(212, 175, 55, 0.18);
+    }
+
+    .saved-quote-mark {
+      background: rgba(250, 204, 21, 0.45);
+      border-bottom: 2px solid #d97706;
+      border-radius: 3px;
+      padding: 0 2px;
+      font-weight: 700;
     }
 
     .saved-hl-row {
@@ -283,7 +291,8 @@
       <div class="strip-btns">
         <button id="toggle-search-btn" class="r-btn primary" type="button">بحث في الكتاب</button>
         <button id="clear-search-mark" class="r-btn" type="button" style="display:none;">إزالة التلوين</button>
-        <button id="toggle-hl-mode" class="r-btn" type="button">وضع التظليل</button>
+        <button id="hl-selected-btn" class="r-btn" type="button">تظليل المحدد</button>
+        <button id="toggle-hl-mode" class="r-btn" type="button">تظليل فقرة</button>
         <button id="toggle-hl-list" class="r-btn" type="button">تظليلاتي</button>
       </div>
     </div>
@@ -355,6 +364,7 @@
       const searchField = document.getElementById("search-field");
       const hitsListEl = document.getElementById("hits-list");
 
+      const hlSelectedBtn = document.getElementById("hl-selected-btn");
       const toggleHlModeBtn = document.getElementById("toggle-hl-mode");
       const toggleHlListBtn = document.getElementById("toggle-hl-list");
       const hlListPanel = document.getElementById("hl-list-panel");
@@ -363,15 +373,26 @@
       let fontPct = 108;
       let pages = [];
       let currentPage = 0;
-      let highlightMode = false;
+      let paragraphMode = false;
       let activeWord = "";
       let bookMeta = null;
+      let savedSelectionText = "";
 
       themeBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
           document.body.classList.remove("theme-light", "theme-sepia", "theme-dark");
           document.body.classList.add("theme-" + btn.dataset.theme);
         });
+      });
+
+      document.addEventListener("selectionchange", () => {
+        const sel = window.getSelection();
+        if (sel && !sel.isCollapsed) {
+          const txt = sel.toString().replace(/\s+/g, " ").trim();
+          if (txt.length >= 3 && epubBoxEl.contains(sel.anchorNode)) {
+            savedSelectionText = txt;
+          }
+        }
       });
 
       function normAr(str = "") {
@@ -428,12 +449,24 @@
         }
       }
 
-      function highlightWordHtml(text, word) {
-        const safeText = esc(text);
-        const cleanWord = (word || "").trim();
-        if (!cleanWord) return safeText;
-        const pattern = cleanWord.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        return safeText.replace(new RegExp(`(${pattern})`, "gi"), `<mark class="search-hit-mark">$1</mark>`);
+      function formatParagraphHtml(text, pageQuotes, searchWord) {
+        let html = esc(text);
+
+        pageQuotes.forEach((q) => {
+          if (!q.quote || q.quote.length < 3) return;
+          const qEsc = esc(q.quote);
+          const qPattern = qEsc.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          html = html.replace(new RegExp(`(${qPattern})`, "g"), `<mark class="saved-quote-mark">$1</mark>`);
+        });
+
+        const cleanWord = (searchWord || "").trim();
+        if (cleanWord) {
+          const wEsc = esc(cleanWord);
+          const wPattern = wEsc.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          html = html.replace(new RegExp(`(${wPattern})`, "gi"), `<mark class="search-hit-mark">$1</mark>`);
+        }
+
+        return html;
       }
 
       function renderHighlightsBox() {
@@ -444,7 +477,7 @@
           .filter(({ item }) => String(item.bookId) === String(bookId));
 
         if (!mine.length) {
-          hlItemsBox.innerHTML = "<p style='margin:4px 0;font-size:0.84rem;opacity:0.85;'>لا توجد تظليلات محفوظة في هذا الكتاب. فعّل (وضع التظليل) واضغط على أي فقرة لتظليلها.</p>";
+          hlItemsBox.innerHTML = "<p style='margin:4px 0;font-size:0.84rem;opacity:0.85;'>لا توجد تظليلات محفوظة في هذا الكتاب. حدّد أي نص واضغط (تظليل المحدد) أو فعّل (تظليل فقرة).</p>";
           return;
         }
 
@@ -499,10 +532,39 @@
         });
       }
 
+      function highlightMultiLineSelection() {
+        const currentSel = window.getSelection();
+        const liveText = currentSel && !currentSel.isCollapsed ? currentSel.toString().replace(/\s+/g, " ").trim() : "";
+        const targetQuote = (liveText || savedSelectionText || "").trim();
+
+        if (!targetQuote || targetQuote.length < 3) {
+          alert("حدّد النص المراد تظليله أولاً ثم اضغط تظليل المحدد.");
+          return;
+        }
+
+        const list = getHighlights();
+        list.unshift({
+          type: "quote",
+          bookId: bookId || "",
+          bookTitle: (bookMeta && bookMeta.title) || titleEl.textContent || "كتاب",
+          pageIndex: currentPage,
+          pageNum: currentPage + 1,
+          quote: targetQuote.slice(0, 800),
+          text: targetQuote.slice(0, 800)
+        });
+
+        setHighlights(list);
+        savedSelectionText = "";
+        if (currentSel) currentSel.removeAllRanges();
+        renderHighlightsBox();
+        renderPage(currentPage);
+      }
+
       function toggleBlockHighlight(pIdx, bIdx, text) {
         const list = getHighlights();
         const foundIdx = list.findIndex(
           (h) =>
+            h.type === "block" &&
             String(h.bookId) === String(bookId) &&
             Number(h.pageIndex) === Number(pIdx) &&
             Number(h.blockIdx) === Number(bIdx)
@@ -512,12 +574,13 @@
           list.splice(foundIdx, 1);
         } else {
           list.unshift({
+            type: "block",
             bookId: bookId || "",
             bookTitle: (bookMeta && bookMeta.title) || titleEl.textContent || "كتاب",
             pageIndex: pIdx,
             pageNum: pIdx + 1,
             blockIdx: bIdx,
-            text: text.slice(0, 320)
+            text: text.slice(0, 500)
           });
         }
 
@@ -540,18 +603,19 @@
         chapterTitleEl.textContent = `صفحة ${page.pageNum} — ${page.title}`;
         epubBoxEl.style.fontSize = fontPct + "%";
 
-        const pageHighlights = getHighlights().filter(
+        const allForPage = getHighlights().filter(
           (h) => String(h.bookId) === String(bookId) && Number(h.pageIndex) === Number(pIdx)
         );
+        const pageQuotes = allForPage.filter((h) => h.type === "quote" && h.quote);
 
         epubBoxEl.innerHTML = "";
         page.blocks.forEach((bText, bIdx) => {
-          const isHl = pageHighlights.some((h) => Number(h.blockIdx) === bIdx);
+          const isBlockHl = allForPage.some((h) => h.type === "block" && Number(h.blockIdx) === bIdx);
           const pEl = document.createElement("p");
-          pEl.className = "clean-para" + (isHl ? " hl-mark" : "") + (highlightMode ? " pickable" : "");
-          pEl.innerHTML = highlightWordHtml(bText, activeWord);
+          pEl.className = "clean-para" + (isBlockHl ? " hl-full-block" : "") + (paragraphMode ? " pickable" : "");
+          pEl.innerHTML = formatParagraphHtml(bText, pageQuotes, activeWord);
 
-          if (highlightMode) {
+          if (paragraphMode) {
             pEl.addEventListener("click", () => toggleBlockHighlight(pIdx, bIdx, bText));
           }
 
@@ -602,7 +666,7 @@
           btn.className = "hit-btn";
           btn.innerHTML = `
             <div class="hit-page">صفحة ${r.pageNum}</div>
-            <div class="hit-text">${highlightWordHtml(r.snippet, r.markWord)}</div>
+            <div class="hit-text">${formatParagraphHtml(r.snippet, [], r.markWord)}</div>
           `;
           btn.addEventListener("click", () => {
             activeWord = r.markWord;
@@ -677,10 +741,12 @@
         renderPage(currentPage);
       });
 
+      hlSelectedBtn.addEventListener("click", highlightMultiLineSelection);
+
       toggleHlModeBtn.addEventListener("click", () => {
-        highlightMode = !highlightMode;
-        toggleHlModeBtn.classList.toggle("active-mode", highlightMode);
-        toggleHlModeBtn.textContent = highlightMode ? "إنهاء التظليل" : "وضع التظليل";
+        paragraphMode = !paragraphMode;
+        toggleHlModeBtn.classList.toggle("active-mode", paragraphMode);
+        toggleHlModeBtn.textContent = paragraphMode ? "إيقاف التظليل" : "تظليل فقرة";
         renderPage(currentPage);
       });
 
