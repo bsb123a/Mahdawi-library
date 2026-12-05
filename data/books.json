@@ -1,10 +1,11 @@
 [
   {
-    "id": "sample",
-    "title": "كتاب نموذجي تجريبي",
-    "author": "مؤلف تجريبي",
+    "id": "oyoon1",
+    "title": "عيون أخبار الرضا - ج1",
+    "author": "الشيخ الصدوق",
     "category": "literature",
     "cover": "./assets/img/covers/default.webp",
-    "summary": "هذا كتاب تجريبي لاختبار عرض المكتبة والقراءة والتظليل والبحث."
+    "summary": "كتاب عيون أخبار الرضا للشيخ الصدوق",
+    "epub": "./books/عيون أخبار الرضا(ع)-ج1.epub"
   }
 ]
