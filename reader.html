@@ -7,11 +7,216 @@
   <link rel="stylesheet" href="./assets/css/base.css" />
   <link rel="stylesheet" href="./assets/css/reader.css" />
   <style>
+    :root {
+      --r-emerald: #0f3d2e;
+      --r-emerald-dark: #09261c;
+      --r-gold: #c59b27;
+      --r-gold-soft: rgba(197, 155, 39, 0.16);
+      --r-border: rgba(15, 61, 46, 0.16);
+    }
+
+    .reader-topbar {
+      border-bottom: 2px solid var(--r-gold);
+    }
+
+    .reader-tools-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 12px 0 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--r-border);
+      background: rgba(15, 61, 46, 0.04);
+    }
+
+    body.theme-dark .reader-tools-bar {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .page-indicator {
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--r-gold-soft);
+      border: 1px solid rgba(197, 155, 39, 0.45);
+    }
+
+    .tool-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--r-border);
+      background: #ffffff;
+      color: #17221d;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tool-btn.primary {
+      background: var(--r-emerald);
+      color: #ffffff;
+      border-color: var(--r-gold);
+    }
+
+    .tool-panel {
+      display: none;
+      margin-bottom: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--r-gold);
+      background: #fffdf8;
+      color: #17221d;
+    }
+
+    body.theme-dark .tool-panel {
+      background: #14221c;
+      color: #f1f5f3;
+    }
+
+    .tool-panel.open {
+      display: block;
+    }
+
+    .book-search-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .book-search-input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--r-border);
+      font-size: 0.92rem;
+      color: #17221d;
+      background: #ffffff;
+    }
+
+    .search-results-box {
+      margin-top: 10px;
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .search-hit-item {
+      text-align: right;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--r-border);
+      background: #ffffff;
+      color: #17221d;
+      cursor: pointer;
+    }
+
+    body.theme-dark .search-hit-item {
+      background: #1c3027;
+      color: #f1f5f3;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .search-hit-title {
+      font-weight: 700;
+      font-size: 0.86rem;
+      margin-bottom: 4px;
+      color: var(--r-emerald);
+    }
+
+    body.theme-dark .search-hit-title {
+      color: #f3d478;
+    }
+
+    .search-hit-snippet {
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .selection-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--r-emerald-dark);
+      color: #ffffff;
+      border: 1.5px solid var(--r-gold);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      z-index: 1000;
+    }
+
+    .selection-bar.visible {
+      display: inline-flex;
+    }
+
+    .sel-chip-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sel-yellow {
+      background: #fde047;
+      color: #1f2937;
+    }
+
+    .sel-gold {
+      background: #f59e0b;
+      color: #1f2937;
+    }
+
+    .sel-cancel {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .mahdawi-hl-yellow {
+      background: rgba(253, 224, 71, 0.45);
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+
+    .mahdawi-hl-gold {
+      background: rgba(245, 158, 11, 0.36);
+      border-bottom: 2px solid #d97706;
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+
+    .book-hl-card {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--r-border);
+      border-right: 3px solid var(--r-gold);
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+
     .epub-box {
       padding: 16px;
-      line-height: 1.9;
+      line-height: 1.95;
       word-wrap: break-word;
     }
+
     .epub-error {
       color: #b91c1c;
       background: #fef2f2;
@@ -20,6 +225,7 @@
       border-radius: 8px;
       font-size: 0.95rem;
     }
+
     body.theme-dark .epub-error {
       background: #3b1111;
       color: #fecaca;
@@ -32,11 +238,11 @@
     <div class="container topbar-inner">
       <a href="index.html" class="back-link">→ المكتبة</a>
       <div class="reader-controls">
-        <button id="font-dec" class="ctrl-btn" title="تصغير الخط">A-</button>
-        <button id="font-inc" class="ctrl-btn" title="تكبير الخط">A+</button>
-        <button data-theme="light" class="ctrl-btn" title="نهاري">☀️</button>
-        <button data-theme="sepia" class="ctrl-btn" title="ورقي">📜</button>
-        <button data-theme="dark" class="ctrl-btn" title="ليلي">🌙</button>
+        <button id="font-dec" class="ctrl-btn" type="button" title="تصغير الخط">A-</button>
+        <button id="font-inc" class="ctrl-btn" type="button" title="تكبير الخط">A+</button>
+        <button data-theme="light" class="ctrl-btn" type="button" title="نهاري">☀️</button>
+        <button data-theme="sepia" class="ctrl-btn" type="button" title="ورقي">📜</button>
+        <button data-theme="dark" class="ctrl-btn" type="button" title="ليلي">🌙</button>
       </div>
     </div>
   </header>
@@ -45,6 +251,33 @@
     <div class="book-header">
       <h1 id="book-title" class="reader-book-title">جاري التحميل...</h1>
       <p id="book-author" class="reader-book-author"></p>
+    </div>
+
+    <div class="reader-tools-bar">
+      <div id="page-indicator" class="page-indicator">فصل 1 من 1</div>
+      <div class="tool-actions">
+        <button id="toggle-search-panel" class="tool-btn primary" type="button">بحث في الكتاب</button>
+        <button id="toggle-hl-panel" class="tool-btn" type="button">تظليلات الكتاب</button>
+      </div>
+    </div>
+
+    <div id="book-search-panel" class="tool-panel" aria-label="بحث داخل الكتاب">
+      <form id="book-search-form" class="book-search-row">
+        <input
+          id="book-search-input"
+          type="search"
+          class="book-search-input"
+          placeholder="ابحث عن رواية، حديث، آية، أو كلمة (مثال: طلب العلم)..."
+          autocomplete="off"
+        />
+        <button type="submit" class="tool-btn primary">بحث</button>
+      </form>
+      <div id="book-search-results" class="search-results-box"></div>
+    </div>
+
+    <div id="book-hl-panel" class="tool-panel" aria-label="تظليلات الكتاب">
+      <p style="margin:0 0 8px;font-size:0.84rem;opacity:0.85;">حدد أي نص داخل الكتاب لتظهر أداة التظليل السريعة، وستُحفظ هنا تلقائياً.</p>
+      <div id="book-hl-list"></div>
     </div>
 
     <div class="chapter-nav">
@@ -58,10 +291,16 @@
     </article>
 
     <div class="chapter-footer">
-      <button id="prev-chapter" class="nav-chapter-btn">→ الفصل السابق</button>
-      <button id="next-chapter" class="nav-chapter-btn">الفصل التالي ←</button>
+      <button id="prev-chapter" class="nav-chapter-btn" type="button">→ الفصل السابق</button>
+      <button id="next-chapter" class="nav-chapter-btn" type="button">الفصل التالي ←</button>
     </div>
   </main>
+
+  <div id="selection-bar" class="selection-bar" role="region" aria-label="أدوات التظليل">
+    <button id="hl-yellow-btn" class="sel-chip-btn sel-yellow" type="button">تظليل أصفر</button>
+    <button id="hl-gold-btn" class="sel-chip-btn sel-gold" type="button">تظليل ذهبي</button>
+    <button id="hl-cancel-btn" class="sel-chip-btn sel-cancel" type="button">إلغاء</button>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="./assets/js/config.js"></script>
@@ -69,10 +308,14 @@
 
   <script>
     (async function () {
+      const HIGHLIGHTS_KEY = "mahdawi_epub_highlights_v1";
       const params = new URLSearchParams(window.location.search);
       const bookId = params.get("id");
+      const initialChParam = parseInt(params.get("ch") || "", 10);
+
       const titleEl = document.getElementById("book-title");
       const authorEl = document.getElementById("book-author");
+      const pageIndicatorEl = document.getElementById("page-indicator");
       const chapterSelect = document.getElementById("chapter-select");
       const chapterTitleEl = document.getElementById("chapter-title");
       const readerContentEl = document.getElementById("reader-content");
@@ -83,10 +326,28 @@
       const fontDec = document.getElementById("font-dec");
       const themeBtns = document.querySelectorAll("[data-theme]");
 
+      const toggleSearchBtn = document.getElementById("toggle-search-panel");
+      const searchPanel = document.getElementById("book-search-panel");
+      const searchForm = document.getElementById("book-search-form");
+      const searchInput = document.getElementById("book-search-input");
+      const searchResultsEl = document.getElementById("book-search-results");
+
+      const toggleHlBtn = document.getElementById("toggle-hl-panel");
+      const hlPanel = document.getElementById("book-hl-panel");
+      const hlListEl = document.getElementById("book-hl-list");
+
+      const selectionBar = document.getElementById("selection-bar");
+      const hlYellowBtn = document.getElementById("hl-yellow-btn");
+      const hlGoldBtn = document.getElementById("hl-gold-btn");
+      const hlCancelBtn = document.getElementById("hl-cancel-btn");
+
       let fontPct = 100;
       let spineFiles = [];
+      let chapterTextsCache = [];
       let currentIndex = 0;
       let zipInstance = null;
+      let currentBook = null;
+      let pendingRange = null;
 
       themeBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -94,6 +355,153 @@
           document.body.classList.add("theme-" + btn.dataset.theme);
         });
       });
+
+      function normalizeArabicSearch(str = "") {
+        return String(str)
+          .replace(/[\u064B-\u065F\u0670]/g, "")
+          .replace(/[إأآا]/g, "ا")
+          .replace(/ى/g, "ي")
+          .replace(/ة/g, "ه")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function readHighlights() {
+        try {
+          const raw = localStorage.getItem(HIGHLIGHTS_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function writeHighlights(list) {
+        try {
+          localStorage.setItem(HIGHLIGHTS_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      function saveProgress(index) {
+        if (!bookId) return;
+        try {
+          localStorage.setItem(
+            "mahdawi_progress_" + bookId,
+            JSON.stringify({ chapterIndex: index, updatedAt: Date.now() })
+          );
+        } catch (e) {}
+      }
+
+      function readSavedProgress() {
+        if (!bookId) return null;
+        try {
+          const raw = localStorage.getItem("mahdawi_progress_" + bookId);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function updatePageIndicator() {
+        const total = spineFiles.length || 1;
+        const current = Math.min(total, currentIndex + 1);
+        const pct = Math.round((current / total) * 100);
+        pageIndicatorEl.textContent = `جزء/فصل ${current} من ${total} (${pct}%)`;
+      }
+
+      function renderBookHighlightsList() {
+        if (!hlListEl) return;
+        const all = readHighlights();
+        const mine = all
+          .map((item, globalIndex) => ({ item, globalIndex }))
+          .filter(({ item }) => String(item.bookId) === String(bookId));
+
+        if (mine.length === 0) {
+          hlListEl.innerHTML = "<p style='margin:4px 0;font-size:0.86rem;opacity:0.8;'>لا توجد تظليلات محفوظة لهذا الكتاب بعد.</p>";
+          return;
+        }
+
+        hlListEl.innerHTML = "";
+        mine.forEach(({ item, globalIndex }) => {
+          const card = document.createElement("div");
+          card.className = "book-hl-card";
+
+          const txt = document.createElement("div");
+          txt.textContent = item.text || "";
+          txt.style.marginBottom = "6px";
+
+          const foot = document.createElement("div");
+          foot.style.display = "flex";
+          foot.style.justifyContent = "space-between";
+          foot.style.alignItems = "center";
+          foot.style.fontSize = "0.78rem";
+
+          const lbl = document.createElement("span");
+          lbl.textContent = item.chapterLabel || "";
+
+          const btns = document.createElement("div");
+          btns.style.display = "flex";
+          btns.style.gap = "6px";
+
+          if (typeof item.chapterIndex === "number") {
+            const goBtn = document.createElement("button");
+            goBtn.type = "button";
+            goBtn.className = "tool-btn";
+            goBtn.textContent = "انتقال";
+            goBtn.addEventListener("click", () => renderSection(item.chapterIndex));
+            btns.appendChild(goBtn);
+          }
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "tool-btn";
+          delBtn.style.color = "#b91c1c";
+          delBtn.textContent = "حذف";
+          delBtn.addEventListener("click", () => {
+            const next = readHighlights().filter((_, idx) => idx !== globalIndex);
+            writeHighlights(next);
+            renderBookHighlightsList();
+            renderSection(currentIndex);
+          });
+          btns.appendChild(delBtn);
+
+          foot.appendChild(lbl);
+          foot.appendChild(btns);
+          card.appendChild(txt);
+          card.appendChild(foot);
+          hlListEl.appendChild(card);
+        });
+      }
+
+      function applySavedHighlightsToCurrentChapter() {
+        const chapterHighlights = readHighlights().filter(
+          (h) => String(h.bookId) === String(bookId) && Number(h.chapterIndex) === Number(currentIndex) && h.text
+        );
+        if (!chapterHighlights.length) return;
+
+        chapterHighlights.forEach((h) => {
+          const target = h.text.trim();
+          if (target.length < 3) return;
+          const walker = document.createTreeWalker(epubBoxEl, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            const parentTag = node.parentElement && node.parentElement.tagName;
+            if (parentTag === "MARK" || parentTag === "SCRIPT" || parentTag === "STYLE") continue;
+            const idx = node.nodeValue.indexOf(target);
+            if (idx !== -1) {
+              const range = document.createRange();
+              range.setStart(node, idx);
+              range.setEnd(node, idx + target.length);
+              const mark = document.createElement("mark");
+              mark.className = h.color === "gold" ? "mahdawi-hl-gold" : "mahdawi-hl-yellow";
+              try {
+                range.surroundContents(mark);
+              } catch (e) {}
+              break;
+            }
+          }
+        });
+      }
 
       function loadLegacyJsonReader() {
         epubBoxEl.style.display = "none";
@@ -119,27 +527,178 @@
         return stack.join("/");
       }
 
+      async function getChapterPlainText(index) {
+        if (chapterTextsCache[index]) return chapterTextsCache[index];
+        const sec = spineFiles[index];
+        if (!sec || !zipInstance) return "";
+        const entry = zipInstance.file(sec.path) || zipInstance.file(decodeURIComponent(sec.path));
+        if (!entry) return "";
+        const xmlText = await entry.async("text");
+        const doc = new DOMParser().parseFromString(xmlText, "text/html");
+        doc.querySelectorAll("script, style").forEach((el) => el.remove());
+        const cleanText = (doc.body ? doc.body.textContent : "").replace(/\s+/g, " ").trim();
+        chapterTextsCache[index] = cleanText;
+        return cleanText;
+      }
+
+      async function runBookSearch(query) {
+        const q = normalizeArabicSearch(query);
+        if (!q || q.length < 2) {
+          searchResultsEl.innerHTML = "<div style='font-size:0.84rem;opacity:0.8;'>اكتب كلمتين أو أكثر للبحث داخل فصول هذا الكتاب.</div>";
+          return;
+        }
+        searchResultsEl.innerHTML = "<div style='font-size:0.84rem;'>جاري البحث في فصول الكتاب...</div>";
+
+        const hits = [];
+        for (let i = 0; i < spineFiles.length; i++) {
+          const text = await getChapterPlainText(i);
+          const normText = normalizeArabicSearch(text);
+          const pos = normText.indexOf(q);
+          if (pos !== -1) {
+            const rawIdx = text.indexOf(query.trim());
+            const start = Math.max(0, (rawIdx !== -1 ? rawIdx : pos) - 45);
+            const end = Math.min(text.length, (rawIdx !== -1 ? rawIdx : pos) + q.length + 75);
+            const snippet = (start > 0 ? "..." : "") + text.slice(start, end) + (end < text.length ? "..." : "");
+            hits.push({
+              index: i,
+              label: spineFiles[i].label,
+              snippet
+            });
+          }
+          if (hits.length >= 25) break;
+        }
+
+        if (hits.length === 0) {
+          searchResultsEl.innerHTML = "<div style='font-size:0.85rem;'>لم يتم العثور على نتائج مطابقة داخل هذا الكتاب.</div>";
+          return;
+        }
+
+        searchResultsEl.innerHTML = "";
+        hits.forEach((h) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "search-hit-item";
+          btn.innerHTML = `
+            <div class="search-hit-title">${h.label}</div>
+            <div class="search-hit-snippet"></div>
+          `;
+          btn.querySelector(".search-hit-snippet").textContent = h.snippet;
+          btn.addEventListener("click", () => {
+            renderSection(h.index);
+            searchPanel.classList.remove("open");
+          });
+          searchResultsEl.appendChild(btn);
+        });
+      }
+
       async function renderSection(index) {
         if (!zipInstance || !spineFiles[index]) return;
         currentIndex = index;
         chapterSelect.value = String(index);
+        updatePageIndicator();
+        saveProgress(index);
+
         const filePath = spineFiles[index].path;
         const entry = zipInstance.file(filePath) || zipInstance.file(decodeURIComponent(filePath));
         if (!entry) {
           showEpubError("تعذر العثور على ملف الفصل داخل الأرشيف: " + filePath);
           return;
         }
+
         const xmlText = await entry.async("text");
         const parser = new DOMParser();
         const doc = parser.parseFromString(xmlText, "text/html");
         const heading = doc.querySelector("h1, h2, h3, title");
-        chapterTitleEl.textContent = (heading && heading.textContent.trim()) || spineFiles[index].label;
+        const chLabel = (heading && heading.textContent.trim()) || spineFiles[index].label;
+        spineFiles[index].label = chLabel;
+        if (chapterSelect.options[index]) {
+          chapterSelect.options[index].textContent = `${index + 1}. ${chLabel}`;
+        }
+
+        chapterTitleEl.textContent = chLabel;
         const bodyClone = doc.body.cloneNode(true);
         bodyClone.querySelectorAll("script, style").forEach((el) => el.remove());
         epubBoxEl.innerHTML = bodyClone.innerHTML || "<p>هذا الفصل فارغ.</p>";
         epubBoxEl.style.fontSize = fontPct + "%";
+
+        applySavedHighlightsToCurrentChapter();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
+
+      document.addEventListener("selectionchange", () => {
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed || !sel.toString().trim()) {
+          pendingRange = null;
+          selectionBar.classList.remove("visible");
+          return;
+        }
+        const range = sel.getRangeAt(0);
+        if (!epubBoxEl.contains(range.commonAncestorContainer)) {
+          pendingRange = null;
+          selectionBar.classList.remove("visible");
+          return;
+        }
+        pendingRange = range.cloneRange();
+        selectionBar.classList.add("visible");
+      });
+
+      function highlightCurrentSelection(color) {
+        const sel = window.getSelection();
+        const selectedText = (sel && sel.toString().trim()) || (pendingRange && pendingRange.toString().trim()) || "";
+        if (!selectedText || selectedText.length < 2) return;
+
+        const existing = readHighlights();
+        existing.unshift({
+          bookId: bookId || "",
+          bookTitle: (currentBook && currentBook.title) || titleEl.textContent || "كتاب",
+          chapterIndex: currentIndex,
+          chapterLabel: (spineFiles[currentIndex] && spineFiles[currentIndex].label) || `فصل ${currentIndex + 1}`,
+          text: selectedText.slice(0, 400),
+          color
+        });
+        writeHighlights(existing);
+
+        if (pendingRange) {
+          const mark = document.createElement("mark");
+          mark.className = color === "gold" ? "mahdawi-hl-gold" : "mahdawi-hl-yellow";
+          try {
+            pendingRange.surroundContents(mark);
+          } catch (e) {
+            renderSection(currentIndex);
+          }
+        }
+
+        if (sel) sel.removeAllRanges();
+        pendingRange = null;
+        selectionBar.classList.remove("visible");
+        renderBookHighlightsList();
+      }
+
+      hlYellowBtn.addEventListener("click", () => highlightCurrentSelection("yellow"));
+      hlGoldBtn.addEventListener("click", () => highlightCurrentSelection("gold"));
+      hlCancelBtn.addEventListener("click", () => {
+        const sel = window.getSelection();
+        if (sel) sel.removeAllRanges();
+        pendingRange = null;
+        selectionBar.classList.remove("visible");
+      });
+
+      toggleSearchBtn.addEventListener("click", () => {
+        searchPanel.classList.toggle("open");
+        hlPanel.classList.remove("open");
+        if (searchPanel.classList.contains("open")) searchInput.focus();
+      });
+
+      toggleHlBtn.addEventListener("click", () => {
+        renderBookHighlightsList();
+        hlPanel.classList.toggle("open");
+        searchPanel.classList.remove("open");
+      });
+
+      searchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        runBookSearch(searchInput.value);
+      });
 
       if (!bookId) {
         loadLegacyJsonReader();
@@ -150,6 +709,7 @@
         const booksRes = await fetch("./data/books.json", { cache: "no-store" });
         const books = await booksRes.json();
         const book = Array.isArray(books) ? books.find((b) => String(b.id) === String(bookId)) : null;
+        currentBook = book;
 
         if (!book || !book.epub) {
           loadLegacyJsonReader();
@@ -223,7 +783,7 @@
         spineFiles.forEach((sec, idx) => {
           const opt = document.createElement("option");
           opt.value = String(idx);
-          opt.textContent = sec.label;
+          opt.textContent = `${idx + 1}. ${sec.label}`;
           chapterSelect.appendChild(opt);
         });
 
@@ -252,7 +812,17 @@
           epubBoxEl.style.fontSize = fontPct + "%";
         });
 
-        await renderSection(0);
+        let startIdx = 0;
+        if (!Number.isNaN(initialChParam) && initialChParam >= 0 && initialChParam < spineFiles.length) {
+          startIdx = initialChParam;
+        } else {
+          const savedProg = readSavedProgress();
+          if (savedProg && typeof savedProg.chapterIndex === "number" && savedProg.chapterIndex >= 0 && savedProg.chapterIndex < spineFiles.length) {
+            startIdx = savedProg.chapterIndex;
+          }
+        }
+
+        await renderSection(startIdx);
       } catch (err) {
         console.error(err);
         showEpubError("حدث خطأ أثناء فتح ملف الكتاب: " + (err && err.message ? err.message : "خطأ غير معروف"));
