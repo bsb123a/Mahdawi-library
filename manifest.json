@@ -1,0 +1,24 @@
+{
+  "name": "مكتبة المهدوي الرقمية",
+  "short_name": "مكتبة المهدوي",
+  "description": "مكتبة تراثية إسلامية للقراءة والبحث وحفظ الفوائد وتعمل كتطبيق على الهاتف.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf7f0",
+  "theme_color": "#0f3d2e",
+  "icons": [
+    {
+      "src": "./assets/img/covers/default.webp",
+      "sizes": "192x192",
+      "type": "image/webp"
+    },
+    {
+      "src": "./assets/img/covers/default.webp",
+      "sizes": "512x512",
+      "type": "image/webp"
+    }
+  ]
+}
