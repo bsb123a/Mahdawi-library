@@ -1,20 +1,26 @@
 {
   "name": "مكتبة المهدوي الرقمية",
   "short_name": "مكتبة المهدوي",
-  "description": "خزانة الكتب والحديث والتراث — قراءة، بحث، وحفظ الفوائد.",
+  "description": "خزانة الحديث والتراث والمؤلفات الإسلامية — قراءة، بحث، وحفظ الفوائد.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#f6f1e4",
-  "theme_color": "#0b3628",
+  "background_color": "#f5efe0",
+  "theme_color": "#092b20",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230b3628'/%3E%3Crect x='24' y='24' width='464' height='464' rx='78' fill='none' stroke='%23d4af37' stroke-width='8'/%3E%3Ctext x='256' y='295' font-size='190' text-anchor='middle' fill='%23f3d478' font-family='serif'%3E%D9%85%3C/text%3E%3C/svg%3E",
-      "sizes": "192x192 512x512",
-      "type": "image/svg+xml",
+      "src": "./assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
