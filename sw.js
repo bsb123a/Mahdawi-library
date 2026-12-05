@@ -4,6 +4,7 @@ const CORE_FILES = [
   "./index.html",
   "./reader.html",
   "./manifest.json",
+  "./icon.svg",
   "./data/books.json",
   "./data/categories.json",
   "./assets/css/base.css",
