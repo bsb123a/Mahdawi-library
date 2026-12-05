@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#092b20" />
+  <meta name="theme-color" content="#08241b" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -11,6 +11,8 @@
   <meta name="description" content="مكتبة المهدوي الرقمية — خزانة الحديث والتراث والمؤلفات الإسلامية." />
   <title>مكتبة المهدوي الرقمية</title>
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/img/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/img/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -18,16 +20,19 @@
   <link rel="stylesheet" href="./assets/css/components.css" />
   <style>
     :root {
-      --emerald-deep: #062118;
-      --emerald-main: #0e3f2f;
-      --emerald-mid: #175742;
-      --gold-bright: #d4af37;
-      --gold-pale: #f5e29c;
-      --ivory-bg: #f5efe0;
-      --ivory-card: #fffdf8;
-      --ink-dark: #15211c;
-      --ink-soft: #52635b;
-      --line-soft: rgba(14, 63, 47, 0.15);
+      --bg-canvas: #f4efe4;
+      --bg-surface: #fcfaf5;
+      --bg-elevated: #ffffff;
+      --ink-primary: #14201a;
+      --ink-secondary: #586960;
+      --emerald-900: #072219;
+      --emerald-800: #0d3b2c;
+      --emerald-700: #15523e;
+      --gold-500: #c89d28;
+      --gold-300: #ebd07c;
+      --border-hairline: rgba(13, 59, 44, 0.12);
+      --shadow-card: 0 2px 10px rgba(7, 34, 25, 0.05);
+      --shadow-card-hover: 0 8px 22px rgba(7, 34, 25, 0.11);
     }
 
     *, *::before, *::after {
@@ -41,119 +46,113 @@
       margin: 0;
       padding: 0;
       font-family: "Cairo", Tahoma, Arial, sans-serif;
-      background-color: var(--ivory-bg);
-      color: var(--ink-dark);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
       width: 100%;
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding-left: 16px;
-      padding-right: 16px;
+      padding-left: 14px;
+      padding-right: 14px;
     }
 
-    .mahdawi-hero {
+    .lib-header {
       background:
-        radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.18), transparent 42%),
-        radial-gradient(circle at 85% 75%, rgba(212, 175, 55, 0.12), transparent 40%),
-        linear-gradient(145deg, var(--emerald-deep) 0%, var(--emerald-main) 58%, var(--emerald-mid) 100%);
+        linear-gradient(135deg, rgba(200, 157, 40, 0.09) 0%, transparent 45%),
+        linear-gradient(150deg, var(--emerald-900) 0%, var(--emerald-800) 65%, var(--emerald-700) 100%);
       color: #ffffff;
-      padding: 24px 0 32px;
-      border-bottom: 3px solid var(--gold-bright);
-      box-shadow: 0 14px 32px rgba(6, 33, 24, 0.2);
+      padding: 18px 0 22px;
+      border-bottom: 2px solid var(--gold-500);
     }
 
-    .hero-bar {
+    .lib-header-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
-    .heritage-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(212, 175, 55, 0.55);
-      color: var(--gold-pale);
-      font-size: 0.78rem;
+    .lib-brand-mark {
+      font-size: 0.74rem;
       font-weight: 700;
-    }
-
-    .install-cta {
+      letter-spacing: 0.2px;
+      color: var(--gold-300);
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: linear-gradient(135deg, #e6c34e 0%, #c59b27 100%);
-      color: #072219;
-      border: none;
-      border-radius: 999px;
-      padding: 7px 15px;
+    }
+
+    .install-btn {
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(235, 208, 124, 0.55);
+      background: rgba(200, 157, 40, 0.18);
+      color: #fff3c4;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .install-btn:hover {
+      background: var(--gold-500);
+      color: var(--emerald-900);
     }
 
     .site-title {
-      margin: 0 0 6px;
+      margin: 0 0 3px;
       font-family: "Amiri", "Cairo", serif;
-      font-size: clamp(1.9rem, 5.5vw, 2.75rem);
+      font-size: clamp(1.65rem, 5vw, 2.3rem);
       font-weight: 700;
-      line-height: 1.25;
+      line-height: 1.2;
       color: #ffffff;
       cursor: pointer;
       user-select: none;
     }
 
     .site-subtitle {
-      margin: 0 0 18px;
-      color: rgba(255, 255, 255, 0.88);
-      font-size: 0.94rem;
+      margin: 0 0 14px;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.8);
     }
 
-    .search-shell {
+    .search-wrap {
       position: relative;
       display: flex;
       align-items: center;
-      width: 100%;
     }
 
     .search-input {
       width: 100%;
-      padding: 13px 18px 13px 42px;
-      border-radius: 14px;
-      border: 1.5px solid rgba(212, 175, 55, 0.6);
-      background: var(--ivory-card);
-      color: var(--ink-dark);
+      padding: 10px 15px 10px 38px;
+      border-radius: 11px;
+      border: 1px solid rgba(235, 208, 124, 0.45);
+      background: var(--bg-elevated);
+      color: var(--ink-primary);
       font-family: inherit;
-      font-size: 0.96rem;
+      font-size: 0.9rem;
       font-weight: 600;
       outline: none;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
     }
 
     .search-input:focus {
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.28);
+      border-color: var(--gold-500);
+      box-shadow: 0 0 0 3px rgba(200, 157, 40, 0.22);
     }
 
     .clear-btn {
       position: absolute;
-      left: 10px;
+      left: 8px;
       background: transparent;
       border: none;
-      color: var(--ink-soft);
-      font-size: 1rem;
-      cursor: pointer;
+      color: var(--ink-secondary);
+      font-size: 0.95rem;
       padding: 4px 8px;
+      cursor: pointer;
       display: none;
     }
 
@@ -161,109 +160,214 @@
       display: inline-flex;
     }
 
-    .shelf-toolbar {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin: 18px 0;
-      padding: 14px 16px;
-      background: var(--ivory-card);
-      border: 1px solid var(--line-soft);
-      border-top: 3px solid var(--emerald-main);
-      border-radius: 16px;
-      box-shadow: 0 6px 18px rgba(14, 63, 47, 0.05);
-    }
-
-    .categories-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      width: 100%;
-    }
-
-    .cat-btn {
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 6px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--line-soft);
-      background: #f3eee1;
-      color: var(--emerald-main);
-      cursor: pointer;
-    }
-
-    .cat-btn.active {
-      background: var(--emerald-main);
-      color: #ffffff;
-      border-color: var(--gold-bright);
-    }
-
-    .shelf-meta {
+    .shelf-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0;
+      padding: 10px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+    }
+
+    .categories-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+      flex: 1 1 auto;
+    }
+
+    .categories-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-elevated);
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+
+    .cat-btn.active {
+      background: var(--emerald-800);
+      color: #ffffff;
+      border-color: var(--emerald-800);
+    }
+
+    .shelf-actions {
+      display: flex;
+      align-items: center;
       gap: 8px;
-      padding-top: 10px;
-      border-top: 1px dashed rgba(14, 63, 47, 0.16);
+      margin-right: auto;
     }
 
     .books-count {
-      font-size: 0.86rem;
+      font-size: 0.78rem;
       font-weight: 800;
-      color: var(--emerald-main);
-      background: rgba(212, 175, 55, 0.16);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      padding: 5px 12px;
-      border-radius: 999px;
+      color: var(--emerald-800);
+      background: rgba(200, 157, 40, 0.14);
+      padding: 4px 10px;
+      border-radius: 7px;
     }
 
-    .saved-drawer-btn {
+    .saved-btn {
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 7px 14px;
-      border-radius: 10px;
-      background: var(--emerald-main);
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--emerald-800);
+      background: var(--emerald-800);
       color: #ffffff;
-      border: 1px solid var(--gold-bright);
       cursor: pointer;
     }
 
     .books-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
-      width: 100%;
-      padding-bottom: 42px;
+      gap: 10px;
+      padding-bottom: 34px;
     }
 
     @media (min-width: 640px) {
       .books-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .shelf-toolbar {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .shelf-meta {
-        border-top: none;
-        padding-top: 0;
+        gap: 12px;
       }
     }
 
-    @media (min-width: 980px) {
+    @media (min-width: 1000px) {
       .books-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
       }
+    }
+
+    .book-card-pro {
+      display: flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .book-card-pro:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: rgba(200, 157, 40, 0.55);
+    }
+
+    .book-spine-strip {
+      width: 7px;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, var(--gold-500) 0%, var(--emerald-800) 55%, var(--emerald-900) 100%);
+    }
+
+    .book-card-body {
+      flex: 1;
+      min-width: 0;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .book-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .book-cat-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--emerald-800);
+      background: rgba(13, 59, 44, 0.07);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .book-part-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #8a6407;
+      background: rgba(200, 157, 40, 0.16);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .book-card-title {
+      margin: 2px 0 0;
+      font-family: "Amiri", "Cairo", serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink-primary);
+    }
+
+    .book-card-author {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .book-card-summary {
+      margin: 0;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .book-card-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .book-open-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--emerald-800);
+      color: #ffffff;
+      border: 1px solid rgba(200, 157, 40, 0.45);
+    }
+
+    .book-open-link.is-resume {
+      background: linear-gradient(135deg, #b68918 0%, #d4ab35 100%);
+      color: #092118;
+      border-color: transparent;
     }
 
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(7, 22, 17, 0.65);
+      background: rgba(7, 22, 17, 0.62);
       display: none;
       align-items: center;
       justify-content: center;
@@ -280,18 +384,18 @@
       max-width: 560px;
       max-height: 82vh;
       overflow-y: auto;
-      background: var(--ivory-card);
-      color: var(--ink-dark);
-      border-radius: 18px;
-      border: 2px solid var(--gold-bright);
-      padding: 18px;
+      background: var(--bg-elevated);
+      color: var(--ink-primary);
+      border-radius: 14px;
+      border: 1.5px solid var(--gold-500);
+      padding: 16px;
     }
 
     .drawer-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--border-hairline);
       padding-bottom: 10px;
       margin-bottom: 12px;
     }
@@ -299,33 +403,33 @@
     .drawer-head h2 {
       margin: 0;
       font-family: "Amiri", "Cairo", serif;
-      font-size: 1.35rem;
-      color: var(--emerald-main);
+      font-size: 1.25rem;
+      color: var(--emerald-800);
     }
 
     .drawer-close {
       font-family: inherit;
       font-weight: 700;
-      border: 1px solid var(--line-soft);
-      background: #ffffff;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
       border-radius: 8px;
       padding: 4px 10px;
       cursor: pointer;
     }
 
     .note-box {
-      background: #ffffff;
-      border: 1px solid var(--line-soft);
-      border-right: 4px solid var(--gold-bright);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-right: 3px solid var(--gold-500);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 9px;
     }
 
     .note-text {
-      margin: 0 0 8px;
-      font-size: 0.92rem;
-      line-height: 1.7;
+      margin: 0 0 6px;
+      font-size: 0.88rem;
+      line-height: 1.65;
     }
 
     .note-foot {
@@ -333,9 +437,9 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.8rem;
-      color: var(--ink-soft);
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
     }
 
     .note-actions {
@@ -345,37 +449,36 @@
 
     .small-btn {
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 7px;
-      border: 1px solid var(--line-soft);
-      background: #f8f5ec;
-      color: var(--ink-dark);
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-elevated);
+      color: var(--ink-primary);
       cursor: pointer;
     }
 
     .small-btn.del {
       color: #b91c1c;
-      border-color: rgba(185, 28, 28, 0.25);
     }
   </style>
 </head>
 <body>
-  <header class="mahdawi-hero">
+  <header class="lib-header">
     <div class="container">
-      <div class="hero-bar">
-        <span class="heritage-tag">❖ خزانة الحديث والتراث والمؤلفات ❖</span>
-        <button id="install-pwa-btn" class="install-cta" type="button">⬇ تثبيت التطبيق</button>
+      <div class="lib-header-top">
+        <span class="lib-brand-mark">✦ مكتبة المهدوي الرقمية</span>
+        <button id="install-pwa-btn" class="install-btn" type="button">تثبيت المكتبة</button>
       </div>
       <h1 id="library-title" class="site-title" title="انقر 5 مرات للدخول إلى لوحة الإدارة">مكتبة المهدوي الرقمية</h1>
-      <p id="library-subtitle" class="site-subtitle">قراءة هادئة، بحث دقيق في العناوين والأجزاء، وحفظ الفوائد</p>
-      <div class="search-shell">
+      <p id="library-subtitle" class="site-subtitle">خزانة الحديث والتراث والمؤلفات الإسلامية</p>
+      <div class="search-wrap">
         <input
           id="search-input"
           type="search"
           class="search-input"
-          placeholder="ابحث عن عنوان الكتاب أو الجزء..."
+          placeholder="ابحث في عناوين الكتب والأجزاء..."
           autocomplete="off"
         />
         <button id="clear-search-btn" class="clear-btn" type="button" title="مسح البحث" aria-label="مسح البحث">✕</button>
@@ -384,11 +487,11 @@
   </header>
 
   <main class="container">
-    <section class="shelf-toolbar">
+    <section class="shelf-bar">
       <div id="categories-bar" class="categories-bar" aria-label="أقسام المكتبة"></div>
-      <div class="shelf-meta">
+      <div class="shelf-actions">
         <div id="books-count" class="books-count"></div>
-        <button id="open-saved-btn" class="saved-drawer-btn" type="button">❖ التظليلات المحفوظة</button>
+        <button id="open-saved-btn" class="saved-btn" type="button">التظليلات</button>
       </div>
     </section>
 
@@ -434,7 +537,7 @@
             deferredPrompt = null;
             return;
           }
-          alert("لتثبيت المكتبة كتطبيق على الهاتف: افتح قائمة المتصفح (⋮) واختر (تثبيت التطبيق / إضافة إلى الشاشة الرئيسية).");
+          alert("إذا لم تظهر نافذة التثبيت تلقائياً: افتح قائمة المتصفح (⋮) واختر (تثبيت التطبيق / إضافة إلى الشاشة الرئيسية).");
         });
       }
 
@@ -496,7 +599,7 @@
         if (!listEl) return;
         const items = readItems();
         if (!items.length) {
-          listEl.innerHTML = "<p style='color:#52635b;margin:8px 0;'>لا توجد تظليلات محفوظة بعد.</p>";
+          listEl.innerHTML = "<p style='color:#586960;margin:8px 0;'>لا توجد تظليلات محفوظة بعد.</p>";
           return;
         }
         listEl.innerHTML = "";
