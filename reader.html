@@ -6,6 +6,30 @@
   <title>القارئ | مكتبة المهدوي الرقمية</title>
   <link rel="stylesheet" href="./assets/css/base.css" />
   <link rel="stylesheet" href="./assets/css/reader.css" />
+  <style>
+    #epub-viewer {
+      min-height: 65vh;
+      background: #ffffff;
+      color: #111111;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+    }
+    body.theme-sepia #epub-viewer {
+      background: #f4ecd8;
+      color: #2b2118;
+    }
+    body.theme-dark #epub-viewer {
+      background: #181a1f;
+      color: #f1f5f9;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .epub-status {
+      padding: 12px;
+      font-size: 0.95rem;
+      opacity: 0.85;
+    }
+  </style>
 </head>
 <body class="theme-light">
   <header class="reader-topbar">
@@ -34,6 +58,7 @@
     <article>
       <h2 id="chapter-title" class="chapter-title"></h2>
       <div id="reader-content" class="reader-content"></div>
+      <div id="epub-viewer" style="display: none;"></div>
     </article>
 
     <div class="chapter-footer">
@@ -42,8 +67,135 @@
     </div>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js"></script>
   <script src="./assets/js/config.js"></script>
   <script src="./assets/js/highlight.js"></script>
-  <script src="./assets/js/reader.js"></script>
+
+  <script>
+    (async function () {
+      const params = new URLSearchParams(window.location.search);
+      const bookId = params.get("id");
+      const titleEl = document.getElementById("book-title");
+      const authorEl = document.getElementById("book-author");
+      const chapterSelect = document.getElementById("chapter-select");
+      const chapterTitleEl = document.getElementById("chapter-title");
+      const readerContentEl = document.getElementById("reader-content");
+      const epubViewerEl = document.getElementById("epub-viewer");
+      const prevBtn = document.getElementById("prev-chapter");
+      const nextBtn = document.getElementById("next-chapter");
+      const fontInc = document.getElementById("font-inc");
+      const fontDec = document.getElementById("font-dec");
+      const themeBtns = document.querySelectorAll("[data-theme]");
+
+      let currentFontSize = 100;
+
+      themeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.body.classList.remove("theme-light", "theme-sepia", "theme-dark");
+          document.body.classList.add("theme-" + btn.dataset.theme);
+        });
+      });
+
+      function loadLegacyJsonReader() {
+        epubViewerEl.style.display = "none";
+        readerContentEl.style.display = "";
+        const s = document.createElement("script");
+        s.src = "./assets/js/reader.js";
+        document.body.appendChild(s);
+      }
+
+      if (!bookId) {
+        loadLegacyJsonReader();
+        return;
+      }
+
+      try {
+        const res = await fetch("./data/books.json", { cache: "no-store" });
+        const books = await res.json();
+        const book = Array.isArray(books) ? books.find((b) => String(b.id) === String(bookId)) : null;
+
+        if (!book || !book.epub) {
+          loadLegacyJsonReader();
+          return;
+        }
+
+        titleEl.textContent = book.title || "كتاب بدون عنوان";
+        authorEl.textContent = book.author || "";
+        document.title = (book.title || "القارئ") + " | مكتبة المهدوي الرقمية";
+
+        readerContentEl.style.display = "none";
+        epubViewerEl.style.display = "block";
+        epubViewerEl.innerHTML = '<div class="epub-status">جاري تحميل ملف الكتاب...</div>';
+
+        const epubUrl = encodeURI(book.epub);
+        const epubBook = ePub(epubUrl);
+        const rendition = epubBook.renderTo("epub-viewer", {
+          width: "100%",
+          height: "65vh",
+          spread: "none"
+        });
+
+        await rendition.display();
+        epubViewerEl.querySelector(".epub-status")?.remove();
+
+        const nav = await epubBook.loaded.navigation;
+        chapterSelect.innerHTML = "";
+        if (nav && Array.isArray(nav.toc) && nav.toc.length > 0) {
+          nav.toc.forEach((item, index) => {
+            const opt = document.createElement("option");
+            opt.value = item.href;
+            opt.textContent = item.label ? item.label.trim() : `فصل ${index + 1}`;
+            chapterSelect.appendChild(opt);
+          });
+          chapterTitleEl.textContent = nav.toc[0].label ? nav.toc[0].label.trim() : "";
+
+          chapterSelect.addEventListener("change", async () => {
+            await rendition.display(chapterSelect.value);
+            const selectedOpt = chapterSelect.options[chapterSelect.selectedIndex];
+            if (selectedOpt) chapterTitleEl.textContent = selectedOpt.textContent;
+          });
+        } else {
+          chapterSelect.style.display = "none";
+        }
+
+        prevBtn.textContent = "→ الصفحة السابقة";
+        nextBtn.textContent = "الصفحة التالية ←";
+
+        prevBtn.addEventListener("click", () => rendition.prev());
+        nextBtn.addEventListener("click", () => rendition.next());
+
+        function applyEpubStyle() {
+          rendition.themes.fontSize(currentFontSize + "%");
+          if (document.body.classList.contains("theme-dark")) {
+            rendition.themes.override("color", "#f1f5f9");
+            rendition.themes.override("background", "#181a1f");
+          } else if (document.body.classList.contains("theme-sepia")) {
+            rendition.themes.override("color", "#2b2118");
+            rendition.themes.override("background", "#f4ecd8");
+          } else {
+            rendition.themes.override("color", "#111111");
+            rendition.themes.override("background", "#ffffff");
+          }
+        }
+
+        fontInc.addEventListener("click", () => {
+          currentFontSize = Math.min(180, currentFontSize + 10);
+          applyEpubStyle();
+        });
+
+        fontDec.addEventListener("click", () => {
+          currentFontSize = Math.max(70, currentFontSize - 10);
+          applyEpubStyle();
+        });
+
+        themeBtns.forEach((btn) => btn.addEventListener("click", applyEpubStyle));
+        applyEpubStyle();
+      } catch (err) {
+        console.error(err);
+        loadLegacyJsonReader();
+      }
+    })();
+  </script>
 </body>
 </html>
