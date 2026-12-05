@@ -1,7 +1,8 @@
 [
   { "id": "all", "name": "الكل" },
-  { "id": "literature", "name": "أدب وروايات" },
-  { "id": "science", "name": "علوم وتقنية" },
-  { "id": "history", "name": "تاريخ وفكر" },
-  { "id": "self-dev", "name": "تطوير الذات" }
+  { "id": "literature", "name": "الحديث والرواية" },
+  { "id": "aqeedah", "name": "العقائد" },
+  { "id": "fiqh", "name": "الفقه" },
+  { "id": "mahdawiyyah", "name": "الغيبة والمهدوية" },
+  { "id": "quran", "name": "القرآن والتفسير" }
 ]
