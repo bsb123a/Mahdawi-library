@@ -1,15 +1,32 @@
 const LibrarySearch = {
+  normalizePartQuery(str = "") {
+    return String(str)
+      .replace(/الجزء\s*/g, "ج")
+      .replace(/\s*-\s*/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  },
+
   filterBooks(books, { query = "", category = "all" } = {}) {
+    const cleanQuery = query.trim();
+    const normQuery = this.normalizePartQuery(cleanQuery);
+
     return books.filter((book) => {
       const matchesCategory = category === "all" || book.category === category;
       if (!matchesCategory) return false;
 
-      if (!query.trim()) return true;
+      if (!cleanQuery) return true;
+
+      const title = book.title || "";
+      const normTitle = this.normalizePartQuery(title);
+
+      if (typeof ArabicUtils !== "undefined" && typeof ArabicUtils.matches === "function") {
+        return ArabicUtils.matches(title, cleanQuery) || ArabicUtils.matches(normTitle, normQuery);
+      }
 
       return (
-        ArabicUtils.matches(book.title, query) ||
-        ArabicUtils.matches(book.author, query) ||
-        ArabicUtils.matches(book.summary, query)
+        title.toLowerCase().includes(cleanQuery.toLowerCase()) ||
+        normTitle.toLowerCase().includes(normQuery.toLowerCase())
       );
     });
   }
