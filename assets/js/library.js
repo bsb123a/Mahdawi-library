@@ -63,7 +63,7 @@ const LibraryApp = {
 
   extractPartBadge(title = "") {
     const match = String(title).match(/(ج\s*\d+|الجزء\s*\S+)/);
-    return match ? match[0].replace(/\s+/g, "") : "مجلد";
+    return match ? match[0].replace(/\s+/g, "") : "";
   },
 
   bindEvents() {
@@ -117,7 +117,7 @@ const LibraryApp = {
     });
 
     if (countEl) {
-      countEl.textContent = `عدد الكتب: ${filtered.length}`;
+      countEl.textContent = `${filtered.length} كتاب`;
     }
 
     if (filtered.length === 0) {
@@ -137,103 +137,28 @@ const LibraryApp = {
       const safeAuthor = this.escapeHtml(book.author || "");
       const safeSummary = this.escapeHtml(book.summary || "");
       const safeCat = this.escapeHtml(this.getCategoryName(book.category));
-      const safePart = this.escapeHtml(this.extractPartBadge(book.title || ""));
+      const partTag = this.extractPartBadge(book.title || "");
+      const safePart = partTag ? this.escapeHtml(partTag) : "";
 
       const card = document.createElement("article");
-      card.className = "book-card";
-      card.style.cssText = `
-        display: flex;
-        flex-direction: column;
-        background: #fffdf8;
-        border: 1px solid rgba(14, 63, 47, 0.16);
-        border-radius: 18px;
-        overflow: hidden;
-        box-shadow: 0 10px 24px rgba(7, 38, 28, 0.08);
-      `;
+      card.className = "book-card-pro";
 
       card.innerHTML = `
-        <div style="
-          position: relative;
-          display: flex;
-          min-height: 176px;
-          background: linear-gradient(135deg, #062118 0%, #0e3f2f 60%, #175742 100%);
-          color: #ffffff;
-          border-bottom: 3px solid #d4af37;
-        ">
-          <div style="
-            width: 18px;
-            background: linear-gradient(180deg, #e2c04c 0%, #9c7614 50%, #e2c04c 100%);
-            box-shadow: inset -2px 0 5px rgba(0, 0, 0, 0.35);
-            flex-shrink: 0;
-          "></div>
-
-          <div style="
-            flex: 1;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            margin: 8px 8px 8px 10px;
-            border-radius: 12px;
-          ">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-              <span style="
-                background: rgba(212, 175, 55, 0.2);
-                color: #f7e49e;
-                border: 1px solid rgba(212, 175, 55, 0.55);
-                padding: 2px 9px;
-                border-radius: 999px;
-                font-size: 0.74rem;
-                font-weight: 700;
-              ">${safeCat}</span>
-
-              <span style="
-                background: rgba(255, 255, 255, 0.12);
-                color: #ffffff;
-                border: 1px solid rgba(255, 255, 255, 0.25);
-                padding: 2px 9px;
-                border-radius: 999px;
-                font-size: 0.74rem;
-                font-weight: 800;
-              ">${safePart}</span>
-            </div>
-
-            <div style="
-              margin: 12px 0 6px;
-              font-family: 'Amiri', 'Cairo', serif;
-              font-size: 1.32rem;
-              font-weight: 700;
-              line-height: 1.45;
-              text-align: center;
-              color: #ffffff;
-            ">${safeTitle}</div>
-
-            <div style="
-              text-align: center;
-              font-size: 0.82rem;
-              color: #f5e29c;
-              font-weight: 600;
-            ">${safeAuthor}</div>
+        <div class="book-spine-strip" aria-hidden="true"></div>
+        <div class="book-card-body">
+          <div class="book-card-top">
+            <span class="book-cat-pill">${safeCat}</span>
+            ${safePart ? `<span class="book-part-pill">${safePart}</span>` : ""}
           </div>
-        </div>
 
-        <div style="padding: 15px 16px 17px; display:flex; flex-direction:column; gap:10px; flex:1;">
-          <p style="margin:0; font-size:0.84rem; color:#4f6158; line-height:1.6;">${safeSummary}</p>
-          <div style="margin-top:auto; padding-top:6px;">
-            <a href="${url}" style="
-              display: block;
-              text-align: center;
-              text-decoration: none;
-              background: linear-gradient(135deg, #092b20 0%, #0e3f2f 100%);
-              color: #ffffff;
-              padding: 10px 14px;
-              border-radius: 11px;
-              font-weight: 800;
-              font-size: 0.9rem;
-              border: 1px solid #d4af37;
-              box-shadow: 0 4px 12px rgba(9, 43, 32, 0.16);
-            ">${hasProg ? `استئناف القراءة (صفحة ${pageIdx + 1})` : "مطالعة الكتاب"}</a>
+          <h2 class="book-card-title">${safeTitle}</h2>
+          ${safeAuthor ? `<div class="book-card-author">${safeAuthor}</div>` : ""}
+          ${safeSummary ? `<p class="book-card-summary">${safeSummary}</p>` : ""}
+
+          <div class="book-card-footer">
+            <a href="${url}" class="book-open-link ${hasProg ? "is-resume" : ""}">
+              ${hasProg ? `متابعة · ص ${pageIdx + 1}` : "فتح الكتاب"}
+            </a>
           </div>
         </div>
       `;
