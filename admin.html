@@ -3,154 +3,548 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>لوحة الإدارة | مكتبة المهدوي الرقمية</title>
-  <link rel="stylesheet" href="./assets/css/base.css" />
+  <title>لوحة إدارة المكتبة - Mahdawi Library</title>
   <style>
-    .admin-box {
-      max-width: 780px;
-      margin: 24px auto 60px;
-      background: var(--surface);
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    .card {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
     }
-    .field {
-      margin-bottom: 14px;
-    }
-    .field label {
-      display: block;
-      font-weight: 700;
-      margin-bottom: 6px;
-      font-size: 0.92rem;
-    }
-    .field input,
-    .field select,
-    .field textarea {
+    h1, h2, h3 { margin-top: 0; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.9rem; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      font-family: inherit;
+      background: var(--card-2);
+      color: var(--text);
       font-size: 0.95rem;
-      background: #fff;
-      color: var(--text);
     }
-    .field textarea {
-      min-height: 150px;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-weight: 700;
+    button {
       cursor: pointer;
-    }
-    .btn-secondary {
-      background: #e2e8f0;
-      color: var(--text);
       border: none;
+      border-radius: 10px;
       padding: 10px 16px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: var(--accent);
+      color: #041322;
+    }
+    button.secondary { background: #334155; color: var(--text); }
+    button.success { background: var(--accent-2); color: #052e16; }
+    button.danger { background: var(--danger); color: #fff; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .status {
+      margin-top: 12px;
+      padding: 10px 12px;
       border-radius: 10px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-block;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      white-space: pre-wrap;
     }
-    hr {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 22px 0;
+    .book-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
     }
+    .book-meta { font-size: 0.85rem; color: var(--muted); }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <main class="container">
-    <div id="admin-lock" class="admin-box">
-      <h2>دخول لوحة الإدارة</h2>
-      <p style="margin: 8px 0 14px; color: var(--muted);">أدخل رمز الإدارة للوصول إلى أدوات إنشاء الكتب والنسخ الاحتياطي.</p>
-      <form id="unlock-form">
-        <div class="field">
-          <label for="pin-input">الرمز السري</label>
-          <input id="pin-input" type="password" required />
+  <div class="container">
+    <div class="card">
+      <h1>لوحة تحكم مكتبة المهدوي</h1>
+      <div class="row">
+        <div>
+          <label>المستودع (Owner/Repo)</label>
+          <input id="repoInput" value="bsb123a/Mahdawi-library" />
         </div>
-        <button type="submit" class="btn-primary">دخول</button>
-        <p id="pin-error" style="color: #dc2626; margin-top: 8px; font-weight: 700;"></p>
-      </form>
+        <div>
+          <label>الفرع (Branch)</label>
+          <input id="branchInput" value="main" />
+        </div>
+        <div>
+          <label>GitHub Token (صلاحية repo)</label>
+          <input id="tokenInput" type="password" placeholder="ghp_..." />
+        </div>
+      </div>
+      <div style="margin-top: 12px;">
+        <label>إعدادات Firebase (firebaseConfig JSON)</label>
+        <textarea id="firebaseJsonInput" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+      </div>
+      <div class="actions">
+        <button id="saveConfigBtn" class="secondary">حفظ إعدادات الربط</button>
+      </div>
     </div>
 
-    <div id="admin-panel" class="admin-box" style="display: none;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-        <h1>إدارة الكتب والمحتوى</h1>
-        <a href="index.html" style="color: var(--primary); font-weight: 700;">← العودة للمكتبة</a>
+    <div id="loginCard" class="card">
+      <h2>تسجيل دخول الأدمن</h2>
+      <div class="row">
+        <div>
+          <label>البريد الإلكتروني</label>
+          <input id="emailInput" type="email" placeholder="admin@example.com" />
+        </div>
+        <div>
+          <label>كلمة المرور</label>
+          <input id="passwordInput" type="password" placeholder="••••••••" />
+        </div>
       </div>
-
-      <div class="field">
-        <label for="book-id">معرف الكتاب بالإنجليزية (بدون مسافات، مثل: fiqh-1)</label>
-        <input id="book-id" type="text" placeholder="مثال: book-2" />
+      <div class="actions">
+        <button id="loginBtn">دخول</button>
       </div>
-
-      <div class="field">
-        <label for="book-title-input">عنوان الكتاب</label>
-        <input id="book-title-input" type="text" placeholder="اكتب عنوان الكتاب" />
-      </div>
-
-      <div class="field">
-        <label for="book-author-input">المؤلف</label>
-        <input id="book-author-input" type="text" placeholder="اسم المؤلف" />
-      </div>
-
-      <div class="field">
-        <label for="book-category-input">معرف القسم (مطابق لـ categories.json)</label>
-        <input id="book-category-input" type="text" value="literature" />
-      </div>
-
-      <div class="field">
-        <label for="book-summary-input">نبذة مختصرة عن الكتاب</label>
-        <input id="book-summary-input" type="text" placeholder="وصف قصير يظهر في البطاقة" />
-      </div>
-
-      <div class="field">
-        <label for="epub-file-input">استيراد ملف EPUB (اختياري)</label>
-        <input id="epub-file-input" type="file" accept=".epub" />
-      </div>
-
-      <div class="field">
-        <label for="raw-text-input">نص الكتاب (يمكنك لصق النص هنا؛ ابدأ سطراً بـ "الفصل..." لتقسيم الفصول تلقائياً)</label>
-        <textarea id="raw-text-input" placeholder="الفصل الأول: المقدمة&#10;الفقرة الأولى هنا..."></textarea>
-      </div>
-
-      <button id="generate-book-btn" type="button" class="btn-primary">توليد وتحميل ملف JSON للكتاب</button>
-
-      <div class="field" style="margin-top: 16px;">
-        <label for="index-entry-output">انسخ هذا الجزء وأضفه داخل data/books.json</label>
-        <textarea id="index-entry-output" readonly style="min-height: 110px;"></textarea>
-      </div>
-
-      <div class="field">
-        <label for="book-json-output">معاينة محتوى ملف الكتاب (يُحمّل تلقائياً باسم id.json لرفعه في data/books/)</label>
-        <textarea id="book-json-output" readonly style="min-height: 120px;"></textarea>
-      </div>
-
-      <hr />
-
-      <h2>نسخ احتياطي للتظليل والإعدادات</h2>
-      <p style="margin: 8px 0 12px; color: var(--muted);">احفظ نسخة من تظليلاتك ومكان القراءة لتستعيدها في أي وقت أو متصفح.</p>
-      <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
-        <button id="export-highlights-btn" type="button" class="btn-primary">تصدير نسخة التظليل</button>
-        <label class="btn-secondary">
-          استعادة نسخة التظليل
-          <input id="import-highlights-input" type="file" accept=".json" style="display: none;" />
-        </label>
-      </div>
-      <p id="backup-status" style="margin-top: 10px; font-weight: 700; color: var(--primary);"></p>
+      <div id="authStatus" class="status hidden"></div>
     </div>
-  </main>
 
-  <script src="./assets/js/config.js"></script>
-  <script src="./assets/js/epub-import.js"></script>
-  <script src="./assets/js/admin.js"></script>
+    <div id="panelSection" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <h2>إضافة أو تعديل كتاب</h2>
+          <button id="logoutBtn" class="secondary">تسجيل الخروج</button>
+        </div>
+
+        <form id="bookForm">
+          <input type="hidden" id="editIdInput" />
+          <div class="row">
+            <div>
+              <label>عنوان الكتاب</label>
+              <input id="titleInput" required placeholder="مثال: مقدمة في الخوارزميات" />
+            </div>
+            <div>
+              <label>المؤلف</label>
+              <input id="authorInput" placeholder="اسم المؤلف" />
+            </div>
+            <div>
+              <label>التصنيف</label>
+              <select id="categorySelect">
+                <option value="عام">عام</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top: 12px;">
+            <label>ملفات EPUB (يمكن اختيار أكثر من ملف دفعة واحدة للإضافة)</label>
+            <input id="epubFilesInput" type="file" accept=".epub,application/epub+zip" multiple />
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="saveBookBtn" class="success">حفظ / رفع الكتب</button>
+            <button type="button" id="cancelEditBtn" class="secondary hidden">إلغاء التعديل</button>
+          </div>
+        </form>
+        <div id="workStatus" class="status hidden"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <h2>الكتب الحالية في المستودع</h2>
+          <button id="refreshBooksBtn" class="secondary">تحديث القائمة</button>
+        </div>
+        <div id="booksList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const STORAGE_KEY = "mahdawi_admin_settings_v1";
+    let auth = null;
+    let booksCache = [];
+    let booksFileSha = null;
+
+    const el = (id) => document.getElementById(id);
+
+    function setStatus(targetId, msg) {
+      const box = el(targetId);
+      box.textContent = msg;
+      box.classList.remove("hidden");
+    }
+
+    function loadSavedSettings() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const data = JSON.parse(raw);
+        if (data.repo) el("repoInput").value = data.repo;
+        if (data.branch) el("branchInput").value = data.branch;
+        if (data.token) el("tokenInput").value = data.token;
+        if (data.firebaseConfig) {
+          el("firebaseJsonInput").value = JSON.stringify(data.firebaseConfig, null, 2);
+          initFirebase(data.firebaseConfig);
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function parseFirebaseConfig() {
+      const txt = el("firebaseJsonInput").value.trim();
+      if (!txt) throw new Error("أدخل إعدادات firebaseConfig أولاً.");
+      const normalized = txt
+        .replace(/const\s+firebaseConfig\s*=\s*/, "")
+        .replace(/;\s*$/, "")
+        .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+        .replace(/'/g, '"');
+      return JSON.parse(normalized);
+    }
+
+    function initFirebase(cfg) {
+      const app = initializeApp(cfg);
+      auth = getAuth(app);
+      onAuthStateChanged(auth, async (user) => {
+        if (user) {
+          el("loginCard").classList.add("hidden");
+          el("panelSection").classList.remove("hidden");
+          await loadCategories();
+          await loadBooks();
+        } else {
+          el("panelSection").classList.add("hidden");
+          el("loginCard").classList.remove("hidden");
+        }
+      });
+    }
+
+    el("saveConfigBtn").addEventListener("click", () => {
+      try {
+        const cfg = parseFirebaseConfig();
+        const settings = {
+          repo: el("repoInput").value.trim(),
+          branch: el("branchInput").value.trim() || "main",
+          token: el("tokenInput").value.trim(),
+          firebaseConfig: cfg
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+        initFirebase(cfg);
+        setStatus("authStatus", "تم حفظ إعدادات الربط بنجاح.");
+      } catch (err) {
+        setStatus("authStatus", "خطأ في إعدادات Firebase: " + err.message);
+      }
+    });
+
+    el("loginBtn").addEventListener("click", async () => {
+      try {
+        if (!auth) {
+          const cfg = parseFirebaseConfig();
+          initFirebase(cfg);
+        }
+        await signInWithEmailAndPassword(auth, el("emailInput").value.trim(), el("passwordInput").value);
+        setStatus("authStatus", "تم تسجيل الدخول.");
+      } catch (err) {
+        setStatus("authStatus", "فشل الدخول: " + err.message);
+      }
+    });
+
+    el("logoutBtn").addEventListener("click", async () => {
+      if (auth) await signOut(auth);
+    });
+
+    function getGitHubCtx() {
+      const repo = el("repoInput").value.trim();
+      const branch = el("branchInput").value.trim() || "main";
+      const token = el("tokenInput").value.trim();
+      if (!repo || !token) throw new Error("تأكد من إدخال اسم المستودع و GitHub Token.");
+      return { repo, branch, token };
+    }
+
+    async function ghGetFile(path) {
+      const { repo, branch, token } = getGitHubCtx();
+      const res = await fetch(
+        `https://api.github.com/repos/${repo}/contents/${encodeURIComponent(path)}?ref=${encodeURIComponent(branch)}`,
+        { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } }
+      );
+      if (res.status === 404) return null;
+      if (!res.ok) throw new Error(`فشل قراءة ${path} (${res.status})`);
+      return await res.json();
+    }
+
+    async function ghPutFile(path, base64Content, message, sha = null) {
+      const { repo, branch, token } = getGitHubCtx();
+      const body = { message, content: base64Content, branch };
+      if (sha) body.sha = sha;
+      const res = await fetch(
+        `https://api.github.com/repos/${repo}/contents/${encodeURIComponent(path)}`,
+        {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(body)
+        }
+      );
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`فشل حفظ ${path} (${res.status}): ${errText}`);
+      }
+      return await res.json();
+    }
+
+    async function ghDeleteFile(path, sha, message) {
+      const { repo, branch, token } = getGitHubCtx();
+      const res = await fetch(
+        `https://api.github.com/repos/${repo}/contents/${encodeURIComponent(path)}`,
+        {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ message, sha, branch })
+        }
+      );
+      if (!res.ok) throw new Error(`فشل حذف ${path} (${res.status})`);
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\n/g, ""));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(",")[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function sanitizeFilename(name) {
+      return name
+        .trim()
+        .replace(/\s+/g, "-")
+        .replace(/[^a-zA-Z0-9._\-\u0600-\u06FF]/g, "_");
+    }
+
+    async function loadCategories() {
+      try {
+        const file = await ghGetFile("data/categories.json");
+        if (!file) return;
+        const parsed = JSON.parse(base64ToUtf8(file.content));
+        const list = Array.isArray(parsed) ? parsed : (parsed.categories || []);
+        if (list.length) {
+          el("categorySelect").innerHTML = list
+            .map((c) => {
+              const val = typeof c === "string" ? c : (c.name || c.title || c.id);
+              return `<option value="${val}">${val}</option>`;
+            })
+            .join("");
+        }
+      } catch (e) {
+        console.warn("تعذر قراءة التصنيفات:", e);
+      }
+    }
+
+    async function loadBooks() {
+      try {
+        setStatus("workStatus", "جاري تحميل قائمة الكتب...");
+        const file = await ghGetFile("data/books.json");
+        if (!file) {
+          booksCache = [];
+          booksFileSha = null;
+        } else {
+          booksFileSha = file.sha;
+          const parsed = JSON.parse(base64ToUtf8(file.content));
+          booksCache = Array.isArray(parsed) ? parsed : (parsed.books || []);
+        }
+        renderBooks();
+        setStatus("workStatus", `تم تحميل ${booksCache.length} كتاب.`);
+      } catch (err) {
+        setStatus("workStatus", "خطأ: " + err.message);
+      }
+    }
+
+    function renderBooks() {
+      const container = el("booksList");
+      if (!booksCache.length) {
+        container.innerHTML = "<p class='book-meta'>لا توجد كتب مضافة حالياً.</p>";
+        return;
+      }
+      container.innerHTML = booksCache
+        .map((b, idx) => `
+          <div class="book-item">
+            <div>
+              <strong>${b.title || "بدون عنوان"}</strong>
+              <div class="book-meta">المؤلف: ${b.author || "غير محدد"} | التصنيف: ${b.category || "عام"} | الملف: ${b.file || ""}</div>
+            </div>
+            <div class="actions" style="margin-top:0;">
+              <button type="button" class="secondary" onclick="window.__editBook(${idx})">تعديل</button>
+              <button type="button" class="danger" onclick="window.__deleteBook(${idx})">حذف</button>
+            </div>
+          </div>
+        `)
+        .join("");
+    }
+
+    async function saveBooksJson(commitMsg) {
+      const encoded = utf8ToBase64(JSON.stringify(booksCache, null, 2));
+      const res = await ghPutFile("data/books.json", encoded, commitMsg, booksFileSha);
+      booksFileSha = res.content.sha;
+    }
+
+    window.__editBook = (idx) => {
+      const b = booksCache[idx];
+      if (!b) return;
+      el("editIdInput").value = String(idx);
+      el("titleInput").value = b.title || "";
+      el("authorInput").value = b.author || "";
+      el("categorySelect").value = b.category || "عام";
+      el("cancelEditBtn").classList.remove("hidden");
+      setStatus("workStatus", `أنت الآن تعدّل الكتاب: ${b.title}`);
+    };
+
+    el("cancelEditBtn").addEventListener("click", () => {
+      el("editIdInput").value = "";
+      el("bookForm").reset();
+      el("cancelEditBtn").classList.add("hidden");
+    });
+
+    window.__deleteBook = async (idx) => {
+      const b = booksCache[idx];
+      if (!b) return;
+      try {
+        setStatus("workStatus", `جاري حذف "${b.title}"...`);
+        if (b.file) {
+          const epubPath = b.file.startsWith("books/") ? b.file : `books/${b.file}`;
+          const existingEpub = await ghGetFile(epubPath);
+          if (existingEpub && existingEpub.sha) {
+            await ghDeleteFile(epubPath, existingEpub.sha, `Delete ${epubPath} via admin`);
+          }
+        }
+        booksCache.splice(idx, 1);
+        await saveBooksJson(`Remove book ${b.title || idx} via admin`);
+        renderBooks();
+        setStatus("workStatus", `تم حذف "${b.title}" بنجاح.`);
+      } catch (err) {
+        setStatus("workStatus", "خطأ أثناء الحذف: " + err.message);
+      }
+    };
+
+    el("bookForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const editIdxStr = el("editIdInput").value;
+        const titleBase = el("titleInput").value.trim();
+        const author = el("authorInput").value.trim();
+        const category = el("categorySelect").value;
+        const files = Array.from(el("epubFilesInput").files || []);
+
+        if (editIdxStr !== "") {
+          const idx = Number(editIdxStr);
+          const current = booksCache[idx];
+          let newFilePath = current.file;
+          if (files[0]) {
+            const safeName = `${Date.now()}-${sanitizeFilename(files[0].name)}`;
+            newFilePath = `books/${safeName}`;
+            const b64 = await fileToBase64(files[0]);
+            const oldFile = current.file ? await ghGetFile(current.file) : null;
+            await ghPutFile(newFilePath, b64, `Update ${newFilePath} via admin`, oldFile ? oldFile.sha : null);
+          }
+          booksCache[idx] = {
+            ...current,
+            title: titleBase || current.title,
+            author,
+            category,
+            file: newFilePath
+          };
+          await saveBooksJson(`Update book metadata: ${booksCache[idx].title}`);
+          el("editIdInput").value = "";
+          el("cancelEditBtn").classList.add("hidden");
+          el("bookForm").reset();
+          renderBooks();
+          setStatus("workStatus", "تم تحديث بيانات الكتاب بنجاح.");
+          return;
+        }
+
+        if (!files.length) {
+          throw new Error("اختر ملف EPUB واحد أو أكثر للرفع.");
+        }
+
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+          setStatus("workStatus", `جاري رفع (${i + 1} من ${files.length}): ${file.name}`);
+          const safeName = `${Date.now()}-${i}-${sanitizeFilename(file.name)}`;
+          const epubPath = `books/${safeName}`;
+          const b64 = await fileToBase64(file);
+          await ghPutFile(epubPath, b64, `Upload ${epubPath} via admin`);
+
+          const cleanTitle = files.length === 1
+            ? titleBase
+            : `${titleBase} (${file.name.replace(/\.epub$/i, "")})`;
+
+          booksCache.unshift({
+            id: `${Date.now()}-${i}`,
+            title: cleanTitle,
+            author,
+            category,
+            file: epubPath,
+            addedAt: new Date().toISOString()
+          });
+        }
+
+        await saveBooksJson(`Add ${files.length} EPUB book(s) via admin`);
+        el("bookForm").reset();
+        renderBooks();
+        setStatus("workStatus", `تم رفع ${files.length} كتاب وتحديث data/books.json بنجاح.`);
+      } catch (err) {
+        setStatus("workStatus", "خطأ: " + err.message);
+      }
+    });
+
+    el("refreshBooksBtn").addEventListener("click", loadBooks);
+    loadSavedSettings();
+  </script>
 </body>
 </html>
