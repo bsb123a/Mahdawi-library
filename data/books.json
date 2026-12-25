@@ -1,12 +1,516 @@
 [
   {
+    "id": "ilal-al-sharaie-2",
+    "title": "علل الشرائع - ج2",
+    "author": "الشيخ الصدوق",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "علل الشرائع - الجزء الثاني للشيخ الصدوق",
+    "epub": "./books/علل الشرائع-ج2.epub"
+  },
+  {
+    "id": "oyoon-1",
+    "title": "عيون أخبار الرضا - ج1",
+    "author": "الشيخ الصدوق",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "عيون أخبار الرضا (ع) - الجزء الأول للشيخ الصدوق",
+    "epub": "./books/عيون أخبار الرضا(ع)_-ج1.epub"
+  },
+  {
+    "id": "oyoon-2",
+    "title": "عيون أخبار الرضا - ج2",
+    "author": "الشيخ الصدوق",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "عيون أخبار الرضا (ع) - الجزء الثاني للشيخ الصدوق",
+    "epub": "./books/عيون أخبار الرضا(ع)_-ج2.epub"
+  },
+  {
+    "id": "kamil-al-ziyarat",
+    "title": "كامل الزيارات",
+    "author": "ابن قولويه القمي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "كامل الزيارات لابن قولويه القمي",
+    "epub": "./books/كامل الزيارات.epub"
+  },
+  {
+    "id": "sulaym-bin-qays",
+    "title": "كتاب سليم بن قيس الهلالي",
+    "author": "سليم بن قيس الهلالي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "كتاب سليم بن قيس الهلالي",
+    "epub": "./books/كتاب سليم بن قيس الهلالي.epub"
+  },
+  {
+    "id": "burhan-fi-nusrat-al-mahdi-1",
+    "title": "كتاب البرهان في نصرة صاحب الزمان (ع) (1)",
+    "author": "أبو عباس",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "كتاب البرهان في نصرة صاحب الزمان عليه السلام (1) لأبي عباس",
+    "epub": "./books/كتاب_البرهان_في_نصرة_صاحب_الزمان_عليه_السلام_(1).epub"
+  },
+  {
+    "id": "kamal-al-din-1",
+    "title": "كمال الدين وتمام النعمة - ج1",
+    "author": "الشيخ الصدوق",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "كمال الدين وتمام النعمة - الجزء الأول للشيخ الصدوق",
+    "epub": "./books/كمال الدين و تمام النعمة-ج1.epub"
+  },
+  {
+    "id": "kamal-al-din-2",
+    "title": "كمال الدين وتمام النعمة - ج2",
+    "author": "الشيخ الصدوق",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "كمال الدين وتمام النعمة - الجزء الثاني للشيخ الصدوق",
+    "epub": "./books/كمال الدين و تمام النعمة-ج2.epub"
+  },
+  {
+    "id": "misbah-al-mutahajjid-1",
+    "title": "مصباح المتهجد - ج1",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "مصباح المتهجد - الجزء الأول للشيخ الطوسي",
+    "epub": "./books/مصباح المتهجد-ج1.epub"
+  },
+  {
+    "id": "misbah-al-mutahajjid-2",
+    "title": "مصباح المتهجد - ج2",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "مصباح المتهجد - الجزء الثاني للشيخ الطوسي",
+    "epub": "./books/مصباح المتهجد-ج2.epub"
+  },
+  {
+    "id": "maani-al-akhbar",
+    "title": "معاني الأخبار",
+    "author": "الشيخ الصدوق",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "معاني الأخبار للشيخ الصدوق",
+    "epub": "./books/معاني الأخبار.epub"
+  },
+  {
+    "id": "man-la-yahduruhu-1",
+    "title": "من لا يحضره الفقيه - ج1",
+    "author": "الشيخ الصدوق",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "من لا يحضره الفقيه - الجزء الأول للشيخ الصدوق",
+    "epub": "./books/من لا يحضره الفقيه-ج1.epub"
+  },
+  {
+    "id": "man-la-yahduruhu-2",
+    "title": "من لا يحضره الفقيه - ج2",
+    "author": "الشيخ الصدوق",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "من لا يحضره الفقيه - الجزء الثاني للشيخ الصدوق",
+    "epub": "./books/من لا يحضره الفقيه-ج2.epub"
+  },
+  {
+    "id": "man-la-yahduruhu-3",
+    "title": "من لا يحضره الفقيه - ج3",
+    "author": "الشيخ الصدوق",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "من لا يحضره الفقيه - الجزء الثالث للشيخ الصدوق",
+    "epub": "./books/من لا يحضره الفقيه-ج3.epub"
+  },
+  {
+    "id": "man-la-yahduruhu-4",
+    "title": "من لا يحضره الفقيه - ج4",
+    "author": "الشيخ الصدوق",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "من لا يحضره الفقيه - الجزء الرابع للشيخ الصدوق",
+    "epub": "./books/من لا يحضره الفقيه-ج4.epub"
+  },
+  {
+    "id": "nahj-al-balagha",
+    "title": "نهج البلاغة",
+    "author": "الشريف الرضي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "نهج البلاغة جمع الشريف الرضي",
+    "epub": "./books/نهج البلاغة.epub"
+  },
+  {
+    "id": "wasail-al-shia-1",
+    "title": "وسائل الشيعة - ج1",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء الأول للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج1.epub"
+  },
+  {
+    "id": "wasail-al-shia-2",
+    "title": "وسائل الشيعة - ج2",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء الثاني للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج2.epub"
+  },
+  {
+    "id": "wasail-al-shia-3",
+    "title": "وسائل الشيعة - ج3",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء الثالث للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج3.epub"
+  },
+  {
+    "id": "wasail-al-shia-4",
+    "title": "وسائل الشيعة - ج4",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء الرابع للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج4.epub"
+  },
+  {
+    "id": "wasail-al-shia-5",
+    "title": "وسائل الشيعة - ج5",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء الخامس للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج5.epub"
+  },
+  {
+    "id": "wasail-al-shia-6",
+    "title": "وسائل الشيعة - ج6",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء السادس للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج6.epub"
+  },
+  {
+    "id": "wasail-al-shia-7",
+    "title": "وسائل الشيعة - ج7",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء السابع للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج7.epub"
+  },
+  {
+    "id": "wasail-al-shia-8",
+    "title": "وسائل الشيعة - ج8",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء الثامن للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج8.epub"
+  },
+  {
+    "id": "wasail-al-shia-9",
+    "title": "وسائل الشيعة - ج9",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء التاسع للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج9.epub"
+  },
+  {
+    "id": "wasail-al-shia-10",
+    "title": "وسائل الشيعة - ج10",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء العاشر للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج10.epub"
+  },
+  {
+    "id": "wasail-al-shia-11",
+    "title": "وسائل الشيعة - ج11",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء الحادي عشر للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج11.epub"
+  },
+  {
+    "id": "wasail-al-shia-12",
+    "title": "وسائل الشيعة - ج12",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء الثاني عشر للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج12.epub"
+  },
+  {
+    "id": "wasail-al-shia-13",
+    "title": "وسائل الشيعة - ج13",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء الثالث عشر للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج13.epub"
+  },
+  {
+    "id": "wasail-al-shia-14",
+    "title": "وسائل الشيعة - ج14",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء الرابع عشر للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج14.epub"
+  },
+  {
+    "id": "wasail-al-shia-15",
+    "title": "وسائل الشيعة - ج15",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء الخامس عشر للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج15.epub"
+  },
+  {
+    "id": "wasail-al-shia-16",
+    "title": "وسائل الشيعة - ج16",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء السادس عشر للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج16.epub"
+  },
+  {
+    "id": "wasail-al-shia-17",
+    "title": "وسائل الشيعة - ج17",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء السابع عشر للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج17.epub"
+  },
+  {
+    "id": "wasail-al-shia-18",
+    "title": "وسائل الشيعة - ج18",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء الثامن عشر للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج18.epub"
+  },
+  {
+    "id": "wasail-al-shia-19",
+    "title": "وسائل الشيعة - ج19",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء التاسع عشر للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج19.epub"
+  },
+  {
+    "id": "wasail-al-shia-20",
+    "title": "وسائل الشيعة - ج20",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء العشرون للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج20.epub"
+  },
+  {
+    "id": "wasail-al-shia-21",
+    "title": "وسائل الشيعة - ج21",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء الحادي والعشرون للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج21.epub"
+  },
+  {
+    "id": "wasail-al-shia-22",
+    "title": "وسائل الشيعة - ج22",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء الثاني والعشرون للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج22.epub"
+  },
+  {
+    "id": "wasail-al-shia-23",
+    "title": "وسائل الشيعة - ج23",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء الثالث والعشرون للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج23.epub"
+  },
+  {
+    "id": "wasail-al-shia-24",
+    "title": "وسائل الشيعة - ج24",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء الرابع والعشرون للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج24.epub"
+  },
+  {
+    "id": "wasail-al-shia-25",
+    "title": "وسائل الشيعة - ج25",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء الخامس والعشرون للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج25.epub"
+  },
+  {
+    "id": "wasail-al-shia-26",
+    "title": "وسائل الشيعة - ج26",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء السادس والعشرون للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج26.epub"
+  },
+  {
+    "id": "wasail-al-shia-27",
+    "title": "وسائل الشيعة - ج27",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء السابع والعشرون للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج27.epub"
+  },
+  {
+    "id": "wasail-al-shia-28",
+    "title": "وسائل الشيعة - ج28",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء الثامن والعشرون للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج28.epub"
+  },
+  {
+    "id": "wasail-al-shia-29",
+    "title": "وسائل الشيعة - ج29",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء التاسع والعشرون للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج29.epub"
+  },
+  {
+    "id": "wasail-al-shia-30",
+    "title": "وسائل الشيعة - ج30",
+    "author": "الحر العاملي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "وسائل الشيعة - الجزء الثلاثون للحر العاملي",
+    "epub": "./books/وسائل الشيعة-ج30.epub"
+  },
+  {
+    "id": "amali-saduq",
+    "title": "الأمالي - الشيخ الصدوق",
+    "author": "الشيخ الصدوق",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "الأمالي للشيخ الصدوق",
+    "epub": "./books/الأمالي الشيخ الصدوق_.epub"
+  },
+  {
+    "id": "amali-mufid-1",
+    "title": "الأمالي - الشيخ المفيد (1)",
+    "author": "الشيخ المفيد",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "الأمالي للشيخ المفيد (1)",
+    "epub": "./books/الأمالي الشيخ المفيد(1)_.epub"
+  },
+  {
+    "id": "khisal-1",
+    "title": "الخصال - ج1",
+    "author": "الشيخ الصدوق",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "الخصال - الجزء الأول للشيخ الصدوق",
+    "epub": "./books/الخصال-ج1_.epub"
+  },
+  {
+    "id": "khisal-2",
+    "title": "الخصال - ج2",
+    "author": "الشيخ الصدوق",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "الخصال - الجزء الثاني للشيخ الصدوق",
+    "epub": "./books/الخصال-ج2_.epub"
+  },
+  {
+    "id": "tafsir-ayyashi-1",
+    "title": "تفسير العياشي - ج1",
+    "author": "محمد بن مسعود العياشي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "تفسير العياشي - الجزء الأول",
+    "epub": "./books/تفسير العياشي-ج1_.epub"
+  },
+  {
+    "id": "tafsir-ayyashi-2",
+    "title": "تفسير العياشي - ج2",
+    "author": "محمد بن مسعود العياشي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "تفسير العياشي - الجزء الثاني",
+    "epub": "./books/تفسير العياشي-ج2_.epub"
+  },
+  {
+    "id": "rijal-kashi-mirdamad-1",
+    "title": "رجال الكشي مع تعليقات الميرداماد - ج1",
+    "author": "الشيخ الطوسي / الميرداماد",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "رجال الكشي مع تعليقات الميرداماد - الجزء الأول",
+    "epub": "./books/رجال الكشي مع تعليقات الميرداماد-ج1_.epub"
+  },
+  {
+    "id": "rijal-kashi-mirdamad-2",
+    "title": "رجال الكشي مع تعليقات الميرداماد - ج2",
+    "author": "الشيخ الطوسي / الميرداماد",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "رجال الكشي مع تعليقات الميرداماد - الجزء الثاني",
+    "epub": "./books/رجال الكشي مع تعليقات الميرداماد-ج2_.epub"
+  },
+  {
+    "id": "ikhtiyar-marifat-al-rijal-1",
+    "title": "اختيار معرفة الرجال - ج1",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "اختيار معرفة الرجال - الجزء الأول للشيخ الطوسي",
+    "epub": "./books/اختيار معرفة الرجال-ج1.epub"
+  },
+  {
+    "id": "ikhtiyar-marifat-al-rijal-2",
+    "title": "اختيار معرفة الرجال - ج2",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "اختيار معرفة الرجال - الجزء الثاني للشيخ الطوسي",
+    "epub": "./books/اختيار معرفة الرجال-ج2.epub"
+  },
+  {
     "id": "kafi-1",
     "title": "الأصول من الكافي - ج1",
     "author": "الشيخ الكليني",
     "category": "literature",
     "cover": "./assets/img/covers/default.webp",
     "summary": "الأصول من الكافي - الجزء الأول للشيخ الكليني",
-    "epub": "./books/الأصول من الكافي-ج1 (1).epub"
+    "epub": "./books/الأصول من الكافي-ج1(1).epub"
   },
   {
     "id": "kafi-2",
@@ -16,6 +520,195 @@
     "cover": "./assets/img/covers/default.webp",
     "summary": "الأصول من الكافي - الجزء الثاني للشيخ الكليني",
     "epub": "./books/الأصول من الكافي-ج2.epub"
+  },
+  {
+    "id": "amali-tusi",
+    "title": "الأمالي - الشيخ الطوسي",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "الأمالي للشيخ الطوسي",
+    "epub": "./books/الأمالي الشيخ الطوسي.epub"
+  },
+  {
+    "id": "ihtijaj-1",
+    "title": "الاحتجاج - ج1",
+    "author": "الشيخ الطبرسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "الاحتجاج - الجزء الأول للطبرسي",
+    "epub": "./books/الاحتجاج-ج1.epub"
+  },
+  {
+    "id": "ihtijaj-2",
+    "title": "الاحتجاج - ج2",
+    "author": "الشيخ الطبرسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "الاحتجاج - الجزء الثاني للطبرسي",
+    "epub": "./books/الاحتجاج-ج2.epub"
+  },
+  {
+    "id": "istibsar-1",
+    "title": "الاستبصار فيما اختلف من الأخبار - ج1",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "الاستبصار - الجزء الأول للشيخ الطوسي",
+    "epub": "./books/الاستبصار فيما اختلف من الأخبار-ج1.epub"
+  },
+  {
+    "id": "istibsar-2",
+    "title": "الاستبصار فيما اختلف من الأخبار - ج2",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "الاستبصار - الجزء الثاني للشيخ الطوسي",
+    "epub": "./books/الاستبصار فيما اختلف من الأخبار-ج2.epub"
+  },
+  {
+    "id": "istibsar-3",
+    "title": "الاستبصار فيما اختلف من الأخبار - ج3",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "الاستبصار - الجزء الثالث للشيخ الطوسي",
+    "epub": "./books/الاستبصار فيما اختلف من الأخبار-ج3.epub"
+  },
+  {
+    "id": "istibsar-4",
+    "title": "الاستبصار فيما اختلف من الأخبار - ج4",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "الاستبصار - الجزء الرابع للشيخ الطوسي",
+    "epub": "./books/الاستبصار فيما اختلف من الأخبار-ج4.epub"
+  },
+  {
+    "id": "tibyan-1",
+    "title": "التبيان في تفسير القرآن - ج1",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "التبيان في تفسير القرآن - الجزء الأول للشيخ الطوسي",
+    "epub": "./books/التبيان في تفسير القرآن-ج1.epub"
+  },
+  {
+    "id": "tibyan-2",
+    "title": "التبيان في تفسير القرآن - ج2",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "التبيان في تفسير القرآن - الجزء الثاني للشيخ الطوسي",
+    "epub": "./books/التبيان في تفسير القرآن-ج2.epub"
+  },
+  {
+    "id": "tibyan-3",
+    "title": "التبيان في تفسير القرآن - ج3",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "التبيان في تفسير القرآن - الجزء الثالث للشيخ الطوسي",
+    "epub": "./books/التبيان في تفسير القرآن-ج3.epub"
+  },
+  {
+    "id": "tibyan-4",
+    "title": "التبيان في تفسير القرآن - ج4",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "التبيان في تفسير القرآن - الجزء الرابع للشيخ الطوسي",
+    "epub": "./books/التبيان في تفسير القرآن-ج4.epub"
+  },
+  {
+    "id": "tibyan-5",
+    "title": "التبيان في تفسير القرآن - ج5",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "التبيان في تفسير القرآن - الجزء الخامس للشيخ الطوسي",
+    "epub": "./books/التبيان في تفسير القرآن-ج5.epub"
+  },
+  {
+    "id": "tibyan-6",
+    "title": "التبيان في تفسير القرآن - ج6",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "التبيان في تفسير القرآن - الجزء السادس للشيخ الطوسي",
+    "epub": "./books/التبيان في تفسير القرآن-ج6.epub"
+  },
+  {
+    "id": "tibyan-7",
+    "title": "التبيان في تفسير القرآن - ج7",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "التبيان في تفسير القرآن - الجزء السابع للشيخ الطوسي",
+    "epub": "./books/التبيان في تفسير القرآن-ج7.epub"
+  },
+  {
+    "id": "tibyan-8",
+    "title": "التبيان في تفسير القرآن - ج8",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "التبيان في تفسير القرآن - الجزء الثامن للشيخ الطوسي",
+    "epub": "./books/التبيان في تفسير القرآن-ج8.epub"
+  },
+  {
+    "id": "tibyan-9",
+    "title": "التبيان في تفسير القرآن - ج9",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "التبيان في تفسير القرآن - الجزء التاسع للشيخ الطوسي",
+    "epub": "./books/التبيان في تفسير القرآن-ج9.epub"
+  },
+  {
+    "id": "tibyan-10",
+    "title": "التبيان في تفسير القرآن - ج10",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "التبيان في تفسير القرآن - الجزء العاشر للشيخ الطوسي",
+    "epub": "./books/التبيان في تفسير القرآن-ج10.epub"
+  },
+  {
+    "id": "tawhid-saduq",
+    "title": "التوحيد - ج0",
+    "author": "الشيخ الصدوق",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "التوحيد للشيخ الصدوق",
+    "epub": "./books/التوحيد-ج0.epub"
+  },
+  {
+    "id": "kafi-8",
+    "title": "الروضة من الكافي - ج8",
+    "author": "الشيخ الكليني",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "الروضة من الكافي - الجزء الثامن للشيخ الكليني",
+    "epub": "./books/الروضة من الكافي-ج8.epub"
+  },
+  {
+    "id": "ghayba-tusi",
+    "title": "الغيبة - الشيخ الطوسي",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "كتاب الغيبة للشيخ الطوسي",
+    "epub": "./books/الغيبة الشيخ الطوسي.epub"
+  },
+  {
+    "id": "ghayba-numani",
+    "title": "الغيبة - الشيخ النعماني",
+    "author": "محمد بن إبراهيم النعماني",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "كتاب الغيبة للشيخ النعماني",
+    "epub": "./books/الغيبة الشيخ النعماني.epub"
   },
   {
     "id": "kafi-3",
@@ -63,48 +756,129 @@
     "epub": "./books/الفروع من الكافي-ج7.epub"
   },
   {
-    "id": "kafi-8",
-    "title": "الروضة من الكافي - ج8",
-    "author": "الشيخ الكليني",
+    "id": "basair-al-darajat",
+    "title": "بصائر الدرجات في فضائل آل محمد (ص)",
+    "author": "الصفار القمي",
     "category": "literature",
     "cover": "./assets/img/covers/default.webp",
-    "summary": "الروضة من الكافي - الجزء الثامن للشيخ الكليني",
-    "epub": "./books/الروضة من الكافي-ج8.epub"
+    "summary": "بصائر الدرجات في فضائل آل محمد (ص)",
+    "epub": "./books/بصائر الدرجات في فضائل آل محمد(ص).epub"
   },
   {
-    "id": "oyoon-1",
-    "title": "عيون أخبار الرضا - ج1",
-    "author": "الشيخ الصدوق",
+    "id": "tafsir-qummi-1",
+    "title": "تفسير القمي - ج1 (1)",
+    "author": "علي بن إبراهيم القمي",
     "category": "literature",
     "cover": "./assets/img/covers/default.webp",
-    "summary": "عيون أخبار الرضا (ع) - الجزء الأول للشيخ الصدوق",
-    "epub": "./books/عيون أخبار الرضا(ع)_-ج1.epub"
+    "summary": "تفسير القمي - الجزء الأول (1)",
+    "epub": "./books/تفسير القمي-ج1 (1).epub"
   },
   {
-    "id": "oyoon-2",
-    "title": "عيون أخبار الرضا - ج2",
-    "author": "الشيخ الصدوق",
+    "id": "tafsir-qummi-2",
+    "title": "تفسير القمي - ج2 (1)",
+    "author": "علي بن إبراهيم القمي",
     "category": "literature",
     "cover": "./assets/img/covers/default.webp",
-    "summary": "عيون أخبار الرضا (ع) - الجزء الثاني للشيخ الصدوق",
-    "epub": "./books/عيون أخبار الرضا(ع)_-ج2.epub"
+    "summary": "تفسير القمي - الجزء الثاني (1)",
+    "epub": "./books/تفسير القمي-ج2 (1).epub"
   },
   {
-    "id": "ghaiba-tusi",
-    "title": "الغيبة - الشيخ الطوسي",
+    "id": "tahdhib-1",
+    "title": "تهذيب الأحكام - ج1",
     "author": "الشيخ الطوسي",
     "category": "literature",
     "cover": "./assets/img/covers/default.webp",
-    "summary": "كتاب الغيبة للشيخ الطوسي",
-    "epub": "./books/الغيبة الشيخ الطوسي .epub"
+    "summary": "تهذيب الأحكام - الجزء الأول للشيخ الطوسي",
+    "epub": "./books/تهذيب الاحكام-ج1.epub"
   },
   {
-    "id": "ghaiba-nomani",
-    "title": "الغيبة - الشيخ النعماني",
-    "author": "الشيخ النعماني",
+    "id": "tahdhib-2",
+    "title": "تهذيب الأحكام - ج2",
+    "author": "الشيخ الطوسي",
     "category": "literature",
     "cover": "./assets/img/covers/default.webp",
-    "summary": "كتاب الغيبة للشيخ النعماني",
-    "epub": "./books/الغيبة الشيخ النعماني .epub"
+    "summary": "تهذيب الأحكام - الجزء الثاني للشيخ الطوسي",
+    "epub": "./books/تهذيب الاحكام-ج2.epub"
+  },
+  {
+    "id": "tahdhib-3",
+    "title": "تهذيب الأحكام - ج3",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "تهذيب الأحكام - الجزء الثالث للشيخ الطوسي",
+    "epub": "./books/تهذيب الاحكام-ج3.epub"
+  },
+  {
+    "id": "tahdhib-4",
+    "title": "تهذيب الأحكام - ج4",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "تهذيب الأحكام - الجزء الرابع للشيخ الطوسي",
+    "epub": "./books/تهذيب الاحكام-ج4.epub"
+  },
+  {
+    "id": "tahdhib-5",
+    "title": "تهذيب الأحكام - ج5",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "تهذيب الأحكام - الجزء الخامس للشيخ الطوسي",
+    "epub": "./books/تهذيب الاحكام-ج5.epub"
+  },
+  {
+    "id": "tahdhib-6",
+    "title": "تهذيب الأحكام - ج6",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "تهذيب الأحكام - الجزء السادس للشيخ الطوسي",
+    "epub": "./books/تهذيب الاحكام-ج6.epub"
+  },
+  {
+    "id": "tahdhib-7",
+    "title": "تهذيب الأحكام - ج7",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "تهذيب الأحكام - الجزء السابع للشيخ الطوسي",
+    "epub": "./books/تهذيب الاحكام-ج7.epub"
+  },
+  {
+    "id": "tahdhib-8",
+    "title": "تهذيب الأحكام - ج8",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "تهذيب الأحكام - الجزء الثامن للشيخ الطوسي",
+    "epub": "./books/تهذيب الاحكام-ج8.epub"
+  },
+  {
+    "id": "tahdhib-9",
+    "title": "تهذيب الأحكام - ج9",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "تهذيب الأحكام - الجزء التاسع للشيخ الطوسي",
+    "epub": "./books/تهذيب الاحكام-ج9.epub"
+  },
+  {
+    "id": "tahdhib-10",
+    "title": "تهذيب الأحكام - ج10",
+    "author": "الشيخ الطوسي",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "تهذيب الأحكام - الجزء العاشر للشيخ الطوسي",
+    "epub": "./books/تهذيب الاحكام-ج10.epub"
+  },
+  {
+    "id": "thawab-al-amal",
+    "title": "ثواب الأعمال وعقاب الأعمال",
+    "author": "الشيخ الصدوق",
+    "category": "literature",
+    "cover": "./assets/img/covers/default.webp",
+    "summary": "ثواب الأعمال وعقاب الأعمال للشيخ الصدوق",
+    "epub": "./books/ثواب الأعمال و عقاب الأعمال.epub"
   }
 ]
