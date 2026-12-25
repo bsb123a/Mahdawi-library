@@ -209,6 +209,7 @@
     .shelf-actions {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
       margin-right: auto;
     }
@@ -232,6 +233,44 @@
       background: var(--emerald-800);
       color: #ffffff;
       cursor: pointer;
+    }
+
+    .research-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(200, 157, 40, 0.65);
+      background: rgba(200, 157, 40, 0.16);
+      color: #7a5804;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .research-btn:hover {
+      background: var(--gold-500);
+      color: var(--emerald-900);
+    }
+
+    .card-research-btn {
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid rgba(200, 157, 40, 0.6);
+      background: rgba(200, 157, 40, 0.14);
+      color: #7a5804;
+      cursor: pointer;
+      margin-inline-end: 6px;
+    }
+
+    .card-research-btn:hover {
+      background: var(--gold-500);
+      color: var(--emerald-900);
     }
 
     .books-grid {
@@ -341,7 +380,10 @@
       margin-top: auto;
       padding-top: 6px;
       display: flex;
+      align-items: center;
       justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .book-open-link {
@@ -491,6 +533,7 @@
       <div id="categories-bar" class="categories-bar" aria-label="أقسام المكتبة"></div>
       <div class="shelf-actions">
         <div id="books-count" class="books-count"></div>
+        <a id="open-research-btn" class="research-btn" href="https://bsb123a.github.io/mahdawi-research/" target="_blank" rel="noopener">مختبر التحقيق</a>
         <button id="open-saved-btn" class="saved-btn" type="button">التظليلات</button>
       </div>
     </section>
@@ -515,6 +558,68 @@
 
   <script>
     (function () {
+      const RESEARCH_BASE_URL = "https://bsb123a.github.io/mahdawi-research/";
+
+      window.openInResearch = function (bookId, query = "") {
+        const u = new URL(RESEARCH_BASE_URL);
+        if (bookId) u.searchParams.set("book", bookId);
+        const q = (query || document.getElementById("search-input")?.value || "").trim();
+        if (q) u.searchParams.set("query", q);
+        window.open(u.toString(), "_blank", "noopener");
+      };
+
+      const headerResearchBtn = document.getElementById("open-research-btn");
+      if (headerResearchBtn) {
+        headerResearchBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const q = document.getElementById("search-input")?.value.trim() || "";
+          window.openInResearch("", q);
+        });
+      }
+
+      function extractBookIdFromHref(href) {
+        if (!href) return "";
+        try {
+          const parsed = new URL(href, window.location.href);
+          return parsed.searchParams.get("id") || parsed.searchParams.get("book") || "";
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function attachCardResearchButtons() {
+        const grid = document.getElementById("books-grid");
+        if (!grid) return;
+
+        grid.querySelectorAll("a[href]").forEach((link) => {
+          const parent = link.parentElement;
+          if (!parent || parent.querySelector(".card-research-btn")) return;
+
+          const bookId = extractBookIdFromHref(link.getAttribute("href"));
+          if (!bookId) return;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "card-research-btn";
+          btn.textContent = "تحقيق";
+          btn.title = "فتح الكتاب في مختبر التحقيق والأسانيد";
+          btn.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            window.openInResearch(bookId);
+          });
+
+          parent.insertBefore(btn, link);
+        });
+      }
+
+      const gridEl = document.getElementById("books-grid");
+      if (gridEl && typeof MutationObserver !== "undefined") {
+        const observer = new MutationObserver(() => attachCardResearchButtons());
+        observer.observe(gridEl, { childList: true, subtree: true });
+      }
+      window.addEventListener("DOMContentLoaded", attachCardResearchButtons);
+
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
           navigator.serviceWorker.register("./sw.js").catch(() => {});
@@ -630,6 +735,15 @@
               window.location.href = "reader.html?id=" + encodeURIComponent(item.bookId) + pParam;
             });
             actions.appendChild(goBtn);
+
+            const labBtn = document.createElement("button");
+            labBtn.type = "button";
+            labBtn.className = "small-btn";
+            labBtn.textContent = "تحقيق";
+            labBtn.addEventListener("click", () => {
+              window.openInResearch(item.bookId, item.text || "");
+            });
+            actions.appendChild(labBtn);
           }
 
           const delBtn = document.createElement("button");
