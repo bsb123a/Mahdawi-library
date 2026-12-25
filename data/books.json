@@ -45,13 +45,13 @@
     "epub": "./books/كتاب سليم بن قيس الهلالي.epub"
   },
   {
-    "id": "burhan-fi-nusrat-al-mahdi-1",
-    "title": "كتاب البرهان في نصرة صاحب الزمان (ع) (1)",
+    "id": "burhan-fi-nusrat-al-mahdi",
+    "title": "كتاب البرهان في نصرة صاحب الزمان (ع)",
     "author": "أبو عباس",
     "category": "literature",
     "cover": "./assets/img/covers/default.webp",
-    "summary": "كتاب البرهان في نصرة صاحب الزمان عليه السلام (1) لأبي عباس",
-    "epub": "./books/كتاب_البرهان_في_نصرة_صاحب_الزمان_عليه_السلام_(1).epub"
+    "summary": "كتاب البرهان في نصرة صاحب الزمان عليه السلام لأبي عباس",
+    "epub": "./books/البرهان_في_نصرة_صاحب_الزمان_عليه_السلام.epub"
   },
   {
     "id": "kamal-al-din-1",
