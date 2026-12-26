@@ -575,19 +575,50 @@
         }
       }
 
+      function buildNormalizedPattern(rawText) {
+        const norm = normAr(rawText);
+        if (!norm) return null;
+        const parts = norm.split(/\s+/).map((tok) => {
+          const chars = Array.from(tok).map((ch) => {
+            if (ch === "ا") return "[إأآا]";
+            if (ch === "ي") return "[يى]";
+            if (ch === "ه") return "[ةه]";
+            return escapeRegExp(ch);
+          });
+          return chars.join("[\\u064B-\\u065F\\u0670]*");
+        });
+        return new RegExp(`(${parts.join("[\\s\\u064B-\\u065F\\u0670]+")})`, "gi");
+      }
+
       function formatParagraphHtml(text, pageQuotes, searchWord) {
         let html = esc(text);
 
         pageQuotes.forEach((q) => {
           if (!q.quote || q.quote.length < 3) return;
           const qPattern = escapeRegExp(esc(q.quote));
-          html = html.replace(new RegExp(`(${qPattern})`, "g"), `<mark class="saved-quote-mark">$1</mark>`);
+          const rx = new RegExp(`(${qPattern})`, "g");
+          if (rx.test(html)) {
+            html = html.replace(rx, `<mark class="saved-quote-mark">$1</mark>`);
+          } else {
+            const normRx = buildNormalizedPattern(q.quote);
+            if (normRx) {
+              html = html.replace(normRx, (m) => `<mark class="saved-quote-mark">${m}</mark>`);
+            }
+          }
         });
 
         const cleanWord = (searchWord || "").trim();
         if (cleanWord) {
           const wPattern = escapeRegExp(esc(cleanWord));
-          html = html.replace(new RegExp(`(${wPattern})`, "gi"), `<mark class="search-hit-mark">$1</mark>`);
+          const wRx = new RegExp(`(${wPattern})`, "gi");
+          if (wRx.test(html)) {
+            html = html.replace(wRx, `<mark class="search-hit-mark">$1</mark>`);
+          } else {
+            const normWordRx = buildNormalizedPattern(cleanWord);
+            if (normWordRx) {
+              html = html.replace(normWordRx, (m) => `<mark class="search-hit-mark">${m}</mark>`);
+            }
+          }
         }
 
         return html;
@@ -1029,6 +1060,14 @@
         }
 
         renderPage(startP);
+
+        if ("serviceWorker" in navigator) {
+          navigator.serviceWorker.addEventListener("controllerchange", () => {
+            if (window.__swReloaded) return;
+            window.__swReloaded = true;
+            window.location.reload();
+          });
+        }
       } catch (err) {
         epubBoxEl.innerHTML = `<div class="page-err">حدث خطأ أثناء فتح الكتاب: ${esc(err && err.message ? err.message : "خطأ غير معروف")}</div>`;
       }
