@@ -1,22 +1,19 @@
-const CACHE_NAME = "mahdawi-library-v2";
-const DATA_CACHE = "mahdawi-library-data-v2";
-
-const CORE_ASSETS = [
+const CACHE_NAME = "mahdawi-v2026-12-26";
+const STATIC_ASSETS = [
   "./",
-  "./index.html",
   "./reader.html",
   "./manifest.json",
+  "./data/books.json",
   "./assets/css/base.css",
-  "./assets/css/components.css",
+  "./assets/css/reader.css",
   "./assets/js/config.js",
-  "./assets/js/arabic.js",
-  "./assets/js/search.js",
-  "./assets/js/library.js"
+  "./assets/js/highlight.js",
+  "./assets/js/reader.js"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {})
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS)).catch(() => {})
   );
   self.skipWaiting();
 });
@@ -24,58 +21,46 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((k) => k !== CACHE_NAME && k !== DATA_CACHE)
-          .map((k) => caches.delete(k))
-      )
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
     )
   );
   self.clients.claim();
 });
-
-function isCatalogRequest(url) {
-  return url.pathname.endsWith("/data/books.json") || url.pathname.endsWith("data/books.json");
-}
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
 
-  // 1) Network First لفهرس الكتب data/books.json
-  if (isCatalogRequest(url)) {
+  const isHtmlOrData =
+    req.mode === "navigate" ||
+    url.pathname.endsWith(".html") ||
+    url.pathname.endsWith(".json") ||
+    url.pathname === "/";
+
+  if (isHtmlOrData) {
     event.respondWith(
-      fetch(new Request(req.url, { cache: "no-store" }))
+      fetch(req)
         .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(DATA_CACHE).then((cache) => cache.put(req, copy));
-          }
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
           return res;
         })
-        .catch(() =>
-          caches.match(req).then((cached) => cached || caches.match("./data/books.json"))
-        )
+        .catch(() => caches.match(req).then((cached) => cached || caches.match("./")))
     );
     return;
   }
 
-  // 2) بقية الملفات: Cache First مع تحديث خلفي
   event.respondWith(
     caches.match(req).then((cached) => {
-      const networkFetch = fetch(req)
-        .then((res) => {
-          if (res && res.ok && url.origin === self.location.origin) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => cached);
-
-      return cached || networkFetch;
+      if (cached) return cached;
+      return fetch(req).then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+        return res;
+      });
     })
   );
 });
