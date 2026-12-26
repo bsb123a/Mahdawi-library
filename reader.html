@@ -314,12 +314,23 @@
       font-family: "Cairo", sans-serif;
       font-size: 0.9rem;
     }
+
+    .toast-note {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--r-emerald);
+    }
+
+    body.theme-dark .toast-note {
+      color: #f5e29c;
+    }
   </style>
 </head>
 <body class="theme-light">
   <header class="reader-topbar">
     <div class="container topbar-inner">
-      <a href="index.html" class="back-link">→ المكتبة</a>
+      <a href="./" class="back-link">→ المكتبة</a>
       <div class="reader-controls">
         <button id="font-dec" class="ctrl-btn" type="button" title="تصغير الخط">A-</button>
         <button id="font-inc" class="ctrl-btn" type="button" title="تكبير الخط">A+</button>
@@ -334,6 +345,7 @@
     <div class="book-header">
       <h1 id="book-title" class="reader-book-title">جاري التحميل...</h1>
       <p id="book-author" class="reader-book-author"></p>
+      <div id="toast-note" class="toast-note" aria-live="polite"></div>
     </div>
 
     <div class="control-strip">
@@ -402,6 +414,7 @@
   <script>
     (async function () {
       const STORAGE_KEY = "mahdawi_epub_highlights_v1";
+      const PREFS_KEY = "mahdawi_reader_prefs_v1";
       const BLOCKS_PER_PAGE = 8;
 
       const params = new URLSearchParams(window.location.search);
@@ -410,6 +423,7 @@
 
       const titleEl = document.getElementById("book-title");
       const authorEl = document.getElementById("book-author");
+      const toastEl = document.getElementById("toast-note");
       const pageBadgeEl = document.getElementById("page-indicator");
       const jumpPageInput = document.getElementById("jump-page-input");
       const jumpPageBtn = document.getElementById("jump-page-btn");
@@ -436,19 +450,56 @@
       const hlListPanel = document.getElementById("hl-list-panel");
       const hlItemsBox = document.getElementById("hl-items-box");
 
-      let fontPct = 108;
+      let prefs = loadPrefs();
+      let fontPct = prefs.fontPct || 108;
       let pages = [];
       let currentPage = 0;
       let paragraphMode = false;
       let activeWord = "";
       let bookMeta = null;
       let savedSelectionText = "";
+      let toastTimer = null;
+
+      function loadPrefs() {
+        try {
+          const raw = localStorage.getItem(PREFS_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return {
+            theme: ["light", "sepia", "dark"].includes(parsed.theme) ? parsed.theme : "light",
+            fontPct: typeof parsed.fontPct === "number" ? Math.min(180, Math.max(75, parsed.fontPct)) : 108
+          };
+        } catch (e) {
+          return { theme: "light", fontPct: 108 };
+        }
+      }
+
+      function savePrefs() {
+        try {
+          localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.textContent = "";
+        }, 2800);
+      }
+
+      function applyTheme(theme) {
+        const valid = ["light", "sepia", "dark"].includes(theme) ? theme : "light";
+        document.body.classList.remove("theme-light", "theme-sepia", "theme-dark");
+        document.body.classList.add("theme-" + valid);
+        prefs.theme = valid;
+        savePrefs();
+      }
+
+      applyTheme(prefs.theme);
 
       themeBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.body.classList.remove("theme-light", "theme-sepia", "theme-dark");
-          document.body.classList.add("theme-" + btn.dataset.theme);
-        });
+        btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
       });
 
       document.addEventListener("selectionchange", () => {
@@ -479,11 +530,20 @@
           .replace(/"/g, "&quot;");
       }
 
+      function escapeRegExp(str = "") {
+        return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }
+
+      function makeId() {
+        return "hl_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+      }
+
       function getHighlights() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           const data = raw ? JSON.parse(raw) : [];
-          return Array.isArray(data) ? data : [];
+          if (!Array.isArray(data)) return [];
+          return data.map((item) => (item && item.id ? item : { ...item, id: makeId() }));
         } catch (e) {
           return [];
         }
@@ -520,15 +580,13 @@
 
         pageQuotes.forEach((q) => {
           if (!q.quote || q.quote.length < 3) return;
-          const qEsc = esc(q.quote);
-          const qPattern = qEsc.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          const qPattern = escapeRegExp(esc(q.quote));
           html = html.replace(new RegExp(`(${qPattern})`, "g"), `<mark class="saved-quote-mark">$1</mark>`);
         });
 
         const cleanWord = (searchWord || "").trim();
         if (cleanWord) {
-          const wEsc = esc(cleanWord);
-          const wPattern = wEsc.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          const wPattern = escapeRegExp(esc(cleanWord));
           html = html.replace(new RegExp(`(${wPattern})`, "gi"), `<mark class="search-hit-mark">$1</mark>`);
         }
 
@@ -538,9 +596,7 @@
       function renderHighlightsBox() {
         if (!hlItemsBox) return;
         const all = getHighlights();
-        const mine = all
-          .map((item, idx) => ({ item, idx }))
-          .filter(({ item }) => String(item.bookId) === String(bookId));
+        const mine = all.filter((item) => String(item.bookId) === String(bookId));
 
         if (!mine.length) {
           hlItemsBox.innerHTML = "<p style='margin:4px 0;font-size:0.84rem;opacity:0.85;'>لا توجد تظليلات محفوظة في هذا الكتاب. حدّد أي نص واضغط (تظليل المحدد) أو فعّل (تظليل فقرة).</p>";
@@ -548,7 +604,7 @@
         }
 
         hlItemsBox.innerHTML = "";
-        mine.forEach(({ item, idx }) => {
+        mine.forEach((item) => {
           const card = document.createElement("div");
           card.className = "saved-hl-row";
 
@@ -584,9 +640,10 @@
           del.style.color = "#b91c1c";
           del.textContent = "حذف";
           del.addEventListener("click", () => {
-            setHighlights(getHighlights().filter((_, i) => i !== idx));
+            setHighlights(getHighlights().filter((h) => h.id !== item.id));
             renderHighlightsBox();
             renderPage(currentPage);
+            showToast("تم حذف التظليل.");
           });
           btns.appendChild(del);
 
@@ -604,12 +661,13 @@
         const targetQuote = (liveText || savedSelectionText || "").trim();
 
         if (!targetQuote || targetQuote.length < 3) {
-          alert("حدّد النص المراد تظليله أولاً ثم اضغط تظليل المحدد.");
+          showToast("حدّد النص المراد تظليله أولاً ثم اضغط تظليل المحدد.");
           return;
         }
 
         const list = getHighlights();
         list.unshift({
+          id: makeId(),
           type: "quote",
           bookId: bookId || "",
           bookTitle: (bookMeta && bookMeta.title) || titleEl.textContent || "كتاب",
@@ -624,6 +682,7 @@
         if (currentSel) currentSel.removeAllRanges();
         renderHighlightsBox();
         renderPage(currentPage);
+        showToast("تم حفظ التظليل.");
       }
 
       function toggleBlockHighlight(pIdx, bIdx, text) {
@@ -638,8 +697,10 @@
 
         if (foundIdx !== -1) {
           list.splice(foundIdx, 1);
+          showToast("تمت إزالة تظليل الفقرة.");
         } else {
           list.unshift({
+            id: makeId(),
             type: "block",
             bookId: bookId || "",
             bookTitle: (bookMeta && bookMeta.title) || titleEl.textContent || "كتاب",
@@ -648,6 +709,7 @@
             blockIdx: bIdx,
             text: text.slice(0, 500)
           });
+          showToast("تم تظليل الفقرة.");
         }
 
         setHighlights(list);
@@ -697,7 +759,7 @@
         if (!jumpPageInput || !pages.length) return;
         const pageNum = parseInt(jumpPageInput.value, 10);
         if (Number.isNaN(pageNum) || pageNum < 1 || pageNum > pages.length) {
-          alert(`أدخل رقم صفحة بين 1 و ${pages.length}`);
+          showToast(`أدخل رقم صفحة بين 1 و ${pages.length}`);
           return;
         }
         renderPage(pageNum - 1);
@@ -808,9 +870,7 @@
         return out;
       }
 
-      if (jumpPageBtn) {
-        jumpPageBtn.addEventListener("click", jumpToPageNumber);
-      }
+      if (jumpPageBtn) jumpPageBtn.addEventListener("click", jumpToPageNumber);
       if (jumpPageInput) {
         jumpPageInput.addEventListener("keydown", (e) => {
           if (e.key === "Enter") {
@@ -940,11 +1000,22 @@
 
         fontInc.addEventListener("click", () => {
           fontPct = Math.min(180, fontPct + 10);
+          prefs.fontPct = fontPct;
+          savePrefs();
           epubBoxEl.style.fontSize = fontPct + "%";
         });
         fontDec.addEventListener("click", () => {
           fontPct = Math.max(75, fontPct - 10);
+          prefs.fontPct = fontPct;
+          savePrefs();
           epubBoxEl.style.fontSize = fontPct + "%";
+        });
+
+        document.addEventListener("keydown", (e) => {
+          const tag = document.activeElement && document.activeElement.tagName;
+          if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+          if (e.key === "ArrowLeft" && currentPage < pages.length - 1) renderPage(currentPage + 1);
+          if (e.key === "ArrowRight" && currentPage > 0) renderPage(currentPage - 1);
         });
 
         let startP = 0;
