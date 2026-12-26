@@ -1,25 +1,22 @@
-const CACHE_NAME = "mahdawi-library-offline-v1";
-const CORE_FILES = [
+const CACHE_NAME = "mahdawi-library-v2";
+const DATA_CACHE = "mahdawi-library-data-v2";
+
+const CORE_ASSETS = [
   "./",
   "./index.html",
   "./reader.html",
   "./manifest.json",
-  "./icon.svg",
-  "./data/books.json",
-  "./data/categories.json",
   "./assets/css/base.css",
   "./assets/css/components.css",
-  "./assets/css/reader.css",
   "./assets/js/config.js",
   "./assets/js/arabic.js",
   "./assets/js/search.js",
-  "./assets/js/library.js",
-  "./assets/js/highlight.js"
+  "./assets/js/library.js"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_FILES)).catch(() => {})
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {})
   );
   self.skipWaiting();
 });
@@ -27,30 +24,58 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(
+        keys
+          .filter((k) => k !== CACHE_NAME && k !== DATA_CACHE)
+          .map((k) => caches.delete(k))
+      )
     )
   );
   self.clients.claim();
 });
 
+function isCatalogRequest(url) {
+  return url.pathname.endsWith("/data/books.json") || url.pathname.endsWith("data/books.json");
+}
+
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
-  const reqUrl = new URL(event.request.url);
-  if (reqUrl.origin !== self.location.origin) return;
+  const req = event.request;
+  if (req.method !== "GET") return;
 
-  event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      const networkRequest = fetch(event.request)
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const responseClone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone)).catch(() => {});
+  const url = new URL(req.url);
+
+  // 1) Network First لفهرس الكتب data/books.json
+  if (isCatalogRequest(url)) {
+    event.respondWith(
+      fetch(new Request(req.url, { cache: "no-store" }))
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(DATA_CACHE).then((cache) => cache.put(req, copy));
           }
-          return networkResponse;
+          return res;
         })
-        .catch(() => cachedResponse);
+        .catch(() =>
+          caches.match(req).then((cached) => cached || caches.match("./data/books.json"))
+        )
+    );
+    return;
+  }
 
-      return cachedResponse || networkRequest;
+  // 2) بقية الملفات: Cache First مع تحديث خلفي
+  event.respondWith(
+    caches.match(req).then((cached) => {
+      const networkFetch = fetch(req)
+        .then((res) => {
+          if (res && res.ok && url.origin === self.location.origin) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => cached);
+
+      return cached || networkFetch;
     })
   );
 });
